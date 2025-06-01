@@ -651,4 +651,12 @@ input[type="checkbox"]:checked::after {
     align-items: start;
   }
 }
+@media (max-width: 768px) {
+  .left,
+  .right {
+    width: 100% !important;
+    min-width: auto !important;
+    max-width: none !important;
+  }
+}
 
