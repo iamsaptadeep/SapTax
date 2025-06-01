@@ -516,132 +516,154 @@ input[type="checkbox"]:checked::after {
 }
 
 
-/* --------------------------------------------------------
-   17) Responsive Layout for Mobile Screens
-   -------------------------------------------------------- */
+/* ========================================================
+   17) Responsive Layout for Mobile Screens (≤768px)
+   ======================================================== */
 @media (max-width: 768px) {
-    .container {
-        margin-top: 20px;
-        padding: 0 12px;
-    }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
 
-    .content {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
+  *, *::before, *::after {
+    box-sizing: inherit;
+  }
 
-    .left,
-    .right {
-        width: 100%;
-        padding: 16px;
-        position: static;
-        overflow: visible;
-    }
+  .container {
+    margin-top: 20px;
+    padding: 0 12px;
+    width: 100%;
+  }
 
-    h2,
-    h3 {
-        text-align: center;
-        padding: 12px 0;
-    }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
 
-    input,
-    select,
-    button {
-        font-size: 16px;
-        padding: 14px;
-    }
+  .left,
+  .right {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 16px;
+    position: static;
+    overflow: visible !important;
+    box-sizing: border-box;
+  }
 
-    .modal-content {
-        width: 90%;
-        padding: 20px;
-        max-width: 95vw;
-    }
+  h2,
+  h3 {
+    text-align: center;
+    padding: 12px 0;
+  }
 
-    canvas {
-        max-width: 100% !important;
-        height: auto !important;
-    }
+  input,
+  select,
+  button,
+  textarea {
+    font-size: 16px;
+    padding: 14px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 
-    .forecast-summary {
-        padding: 16px;
-        font-size: 14px;
-    }
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+    max-width: 95vw;
+  }
 
-    .summary-box h4 {
-        font-size: 16px;
-    }
+  canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .forecast-summary {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .summary-box h4 {
+    font-size: 16px;
+  }
+
+  .regime-block {
+    padding: 14px;
+  }
+
+  .savings {
+    font-size: 16px;
+  }
+
+  table,
+  th,
+  td {
+    padding: 8px 10px;
+    width: 100%;
+    word-wrap: break-word;
+  }
+
+  .tax-footer {
+    font-size: 12px;
+    padding: 14px;
+    text-align: center;
+  }
 }
 
-/* --------------------------------------------------------
-   18) Fix for 19.5:9 Aspect Ratio – Ensure vertical scroll
-   -------------------------------------------------------- */
+/* ========================================================
+   18) Fix for 19.5:9 Aspect Ratio (very tall/narrow phones)
+   ======================================================== */
 @media only screen and (max-width: 400px) and (max-aspect-ratio: 19.5/9) {
-    html,
-    body {
-        overflow-y: auto;
-        height: auto;
-    }
+  html,
+  body {
+    overflow-y: auto;
+    height: auto;
+  }
 
-    body {
-        padding: 16px 12px;
-    }
+  body {
+    padding: 16px 12px;
+  }
 
-    .left,
-    .right {
-        padding: 16px;
-        overflow: auto;
-    }
+  h2 {
+    font-size: 20px;
+    padding: 12px 0 6px;
+  }
 
-    h2 {
-        font-size: 20px;
-        padding: 12px 0 6px;
-    }
+  h3 {
+    font-size: 16px;
+    padding: 10px 0 4px;
+  }
 
-    h3 {
-        font-size: 16px;
-        padding: 10px 0 4px;
-    }
+  input,
+  select {
+    font-size: 16px;
+    padding: 16px 14px;
+  }
 
-    input,
-    select {
-        font-size: 16px;
-        padding: 16px 14px;
-    }
+  button {
+    font-size: 16px;
+    padding: 16px 0;
+  }
 
-    button {
-        font-size: 16px;
-        padding: 16px 0;
-    }
+  .forecast-summary {
+    padding: 14px;
+    font-size: 13px;
+  }
 
-    .regime-block {
-        padding: 14px;
-    }
-
-    .savings {
-        font-size: 16px;
-    }
-
-    table,
-    th,
-    td {
-        padding: 8px 10px;
-    }
-
-    .forecast-summary {
-        padding: 14px;
-        font-size: 13px;
-    }
-
-    .tax-footer {
-        font-size: 12px;
-        padding: 14px;
-    }
+  .tax-footer {
+    font-size: 12px;
+    padding: 14px;
+  }
 }
 
-/* ====================
-   Desktop: Two-column layout (equal width)
-   ==================== */
+/* ========================================================
+   19) Desktop Layout – Two-column grid (≥769px)
+   ======================================================== */
 @media (min-width: 769px) {
   .content {
     display: grid;
@@ -649,14 +671,6 @@ input[type="checkbox"]:checked::after {
     gap: 16px;
     width: 100%;
     align-items: start;
-  }
-}
-@media (max-width: 768px) {
-  .left,
-  .right {
-    width: 100% !important;
-    min-width: auto !important;
-    max-width: none !important;
   }
 }
 
