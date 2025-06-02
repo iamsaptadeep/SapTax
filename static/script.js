@@ -1,11 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
 
- 
+  function scrollToRightIfMobile() {
+    if (window.innerWidth <= 768) {
+      document.querySelector('.right').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
 
-  document.getElementById('calculateBtn').addEventListener('click', calculateTax);
+  document.getElementById('calculateBtn').addEventListener('click', () => {
+    calculateTax();
+
+    // Scroll only on mobile
+    scrollToRightIfMobile();
+
+    // Google Analytics event
+    gtag('event', 'calculate_click', {
+      'event_category': 'Tax Calculator',
+      'event_label': 'Calculate Button'
+    });
+  });
+
   document.getElementById('forecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'flex';
+
+    // Scroll only on mobile
+    scrollToRightIfMobile();
   });
+
   document.getElementById('startForecastBtn').addEventListener('click', startForecast);
   document.getElementById('cancelForecastBtn').addEventListener('click', closeModal);
 

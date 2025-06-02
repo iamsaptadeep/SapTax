@@ -15,22 +15,56 @@
     gtag('config', 'G-GQ9BL3GS41');
   </script>
 
+
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://saptax.tech/" />
+
   <!-- SEO Meta Tags -->
   <meta name="description" content="SapTax is India’s smart FY 2025–26 income tax calculator—compare old vs new regime, get slab-wise breakdown, and forecast future taxes with income-growth and inflation modeling.">
   <meta name="keywords" content="Income Tax Calculator India, Tax Forecast, Tax Regime Comparison, Old vs New Regime, FY 2025-26, SapTax, Tax Planning Tool, Tax Deduction Calculator">
   <meta name="author" content="Saptadeep Dey">
 
-  <!-- Open Graph Meta (for social sharing) -->
+  <!-- Open Graph Meta -->
   <meta property="og:title" content="SapTax – Smart Tax Calculator & Forecast">
   <meta property="og:description" content="Calculate your income tax under both regimes and forecast future tax based on salary growth, deductions, and inflation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saptax.tech">
-  <meta property="og:image" content="https://saptax.tech/static/preview.png"> <!-- Update with actual preview image URL -->
+  <meta property="og:image" content="https://saptax.tech/static/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SapTax – Smart Tax Calculator & Forecast">
+  <meta name="twitter:description" content="Calculate your income tax under both regimes and forecast future tax based on salary growth, deductions, and inflation.">
+  <meta name="twitter:image" content="https://saptax.tech/static/preview.png">
+  <!-- Optional: Add if you have a Twitter handle -->
+  <meta name="twitter:site" content="@iamsaptadeep">
 
   <!-- Favicon & Styles -->
   <link rel="icon" type="image/x-icon" href="/static/favicon.ico" />
   <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
   <link rel="stylesheet" href="/static/styles.css" />
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SapTax – Smart Indian Tax Calculator",
+    "url": "https://saptax.tech",
+    "description": "Compare tax regimes, calculate slab-wise taxes, and forecast future tax with SapTax — India’s smartest FY 2025–26 tax calculator.",
+    "author": {
+      "@type": "Person",
+      "name": "Saptadeep Dey"
+    },
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+
 
 
 </head>
@@ -53,32 +87,32 @@
         <label>1.1 Your Age</label>
         <input type="number" id="age" placeholder="In years" />
 
-        <label>1.2 Salary Income (₹)</label>
-        <input type="number" id="salary" placeholder="Total annual salary" />
+        <label>1.2 Total Annual Salary </label>
+        <input type="number" id="salary" placeholder="Enter amount in INR" />
 
-        <label>1.3 House Property (₹)</label>
+        <label>1.3 House Property </label>
         <input type="number" id="house_property" placeholder="Rent received or –interest loss" />
 
-        <label>1.4 Capital Gains (₹)</label>
+        <label>1.4 Capital Gains </label>
         <input type="number" id="capital_gains" placeholder="Profits from shares, property" />
 
-        <label>1.5 Business Income (₹)</label>
+        <label>1.5 Business Income </label>
         <input type="number" id="business" placeholder="Self-employed or freelance" />
 
-        <label>1.6 Other Income (₹)</label>
+        <label>1.6 Other Income</label>
         <input type="number" id="other_sources" placeholder="FD interest, dividends, etc." />
 
         <!-- 2. Salary Exemptions (Old Regime Only) -->
         <h3 class="inch">2. Exemptions (Old Regime Only)</h3>
         <p class="info-text">Leave blank if not applicable.</p>
 
-        <label>2.1 HRA Exemption (₹)</label>
+        <label>2.1 HRA Exemption </label>
         <input type="number" id="hra" placeholder="House Rent Allowance" />
 
-        <label>2.2 LTA Exemption (₹)</label>
+        <label>2.2 LTA Exemption </label>
         <input type="number" id="lta" placeholder="Leave Travel Allowance" />
 
-        <label>2.3 Other Salary Exemptions (₹)</label>
+        <label>2.3 Other Salary Exemptions</label>
         <input type="number" id="other_exemptions" placeholder="Food coupons, etc." />
 
         <!-- 3. Deductions -->
@@ -103,30 +137,28 @@
           />
         </div>
 
-        <label>3.3 Additional NPS (80CCD-1B) – up to ₹50,000</label>
-        <input type="number" id="section_80CCD_1B" placeholder="Extra NPS contribution" />
-
-        <label>3.4 Employer NPS (80CCD-2)</label>
-        <input type="number" id="section_80CCD_2" placeholder="Your employer’s NPS" />
-
-        <label>3.5 Health Insurance (80D)</label>
+        <label>3.3 Health Insurance (80D)</label>
         <input type="number" id="section_80D" placeholder="Max ₹25 000 (<60 yrs) or ₹50 000 (≥60 yrs)" />
 
-        <label>3.6 Education Loan (80E)</label>
-        <input type="number" id="section_80E" placeholder="Interest paid on education loan" />
+        <label>3.4 Home-Loan Interest (24b)</label>
+        <input type="number" id="section_24b" placeholder="Max ₹2,00,000" />
 
         <details class="advanced-section">
         <summary class="duch">Show more deductions »</summary>
 
-        <!-- 3.7 Home-Loan Interest (24b) -->
-        <label>3.7 Home-Loan Interest (24b)</label>
-        <input type="number" id="section_24b" placeholder="Max ₹2,00,000" />
 
-        <!-- 3.8 Affordable Housing (80EEA) -->
+        <label>3.5 Education Loan (80E)</label>
+        <input type="number" id="section_80E" placeholder="Interest paid on education loan" />
+
+        <label>3.6 Additional NPS (80CCD-1B) – up to ₹50,000</label>
+        <input type="number" id="section_80CCD_1B" placeholder="Extra NPS contribution" />
+
+        <label>3.7 Employer NPS (80CCD-2)</label>
+        <input type="number" id="section_80CCD_2" placeholder="Your employer’s NPS" />
+
         <label>3.8 Affordable Housing (80EEA)</label>
         <input type="number" id="section_80eea" placeholder="Max ₹1,50,000 (if eligible)" />
 
-        <!-- 3.9 Savings Interest (80TTA/TTB) -->
         <label>3.9 Savings Interest (80TTA/TTB)</label>
         <input type="number" id="savings_interest" placeholder="Max ₹10,000 (<60) or ₹50,000 (≥60)" />
 
@@ -145,8 +177,11 @@
       </details>
 
         <!-- 4. Forecast Options -->
-        <h3>4. Forecast Settings</h3>
-        <p class="info-text">Simulate future taxes (5–15 yrs) based on income growth and inflation.</p>
+        <h3>4. Future Tax Forecast</h3>
+        <p style="color: #5dade2; padding-bottom: 12px; text-align: left; margin-left: 0;" class="info-text">
+          Find out what you'll pay in taxes as your income and costs rise.
+        </p>
+
 
         <label>4.1 Deduction Growth Rate (CAGR %): <span id="dedCagrValue">0</span>%</label>
         <input type="range" id="deduction_cagr" min="0" max="15" value="0" step="0.1"
