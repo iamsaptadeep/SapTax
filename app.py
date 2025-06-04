@@ -1,10 +1,20 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, redirect
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 
+# Redirect www to non-www
+@app.before_request
+def redirect_www_to_non_www():
+    if request.host.startswith("www."):
+        new_url = request.url.replace("://www.", "://", 1)
+        return redirect(new_url, code=301)
+
+# Your main route
 @app.route('/')
 def home():
     return render_template('index.html')
+
+
 
 @app.route('/calculate', methods=['POST'])
 def calculate_tax():
