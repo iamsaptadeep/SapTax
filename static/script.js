@@ -1,74 +1,90 @@
+// static/script.js
+
 document.addEventListener('DOMContentLoaded', () => {
-
-  function scrollToRightIfMobile() {
-    if (window.innerWidth <= 768) {
-      document.querySelector('.right').scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
-  document.getElementById('calculateBtn').addEventListener('click', () => {
-    calculateTax();
-
-    // Scroll only on mobile
-    scrollToRightIfMobile();
-
-    // Google Analytics event
-    gtag('event', 'calculate_click', {
-      'event_category': 'Tax Calculator',
-      'event_label': 'Calculate Button'
+  // Year & Regime toggles
+  document.querySelectorAll('.year-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.year-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+    });
+  });
+  
+  document.querySelectorAll('.regime-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.regime-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     });
   });
 
+  // Calculate button
+  document.getElementById('calculateBtn').addEventListener('click', () => calculateTax(false));
+
+  // Forecast button
   document.getElementById('forecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'flex';
-
-    // Scroll only on mobile
-    scrollToRightIfMobile();
   });
 
-  document.getElementById('startForecastBtn').addEventListener('click', startForecast);
-  document.getElementById('cancelForecastBtn').addEventListener('click', closeModal);
-
+  // Modal handlers
+  document.getElementById('cancelForecastBtn').addEventListener('click', () => {
+    document.getElementById('forecastModal').style.display = 'none';
+  });
+  
+  document.getElementById('startForecastBtn').addEventListener('click', () => {
+    document.getElementById('forecastModal').style.display = 'none';
+    calculateTax(true);
+  });
+  
+  window.addEventListener('click', e => {
+    if (e.target.id === 'forecastModal') {
+      document.getElementById('forecastModal').style.display = 'none';
+    }
+  });
 });
 
 let compareChart = null;
 let forecastChart = null;
 
-function closeModal() {
-  document.getElementById('forecastModal').style.display = 'none';
-}
-
-
 function getValue(id) {
-  return parseFloat(document.getElementById(id).value) || 0;
+  const element = document.getElementById(id);
+  return element ? parseFloat(element.value) || 0 : 0;
 }
+
 function validateInputs() {
-  const age = parseInt(document.getElementById('age').value);
+  const age = getValue('age');
   const salary = getValue('salary');
-
-  if (isNaN(age) || age <= 0 || age > 120) {
-    alert("Please enter a valid age.");
+  
+  if (age < 18 || age > 100) {
+    alert('Please enter a valid age between 18 and 100.');
     return false;
   }
-
+  
   if (salary <= 0) {
-    alert("Salary income must be greater than 0.");
+    alert('Salary must be greater than 0.');
     return false;
   }
-
+  
   return true;
 }
 
-function calculateTax() {
+function calculateTax(isForecast = false) {
   if (!validateInputs()) return;
-  const age = parseInt(document.getElementById('age').value) || 0;
+
+  const financial_year = document.querySelector('.year-option.active').dataset.year;
+  const regimeToggle = document.querySelector('.regime-btn.active').dataset.regime;
+  const age = parseInt(getValue('age'));
 
   const income = {
     salary: getValue('salary'),
     house_property: getValue('house_property'),
     capital_gains: getValue('capital_gains'),
     business: getValue('business'),
-    other_sources: getValue('other_sources')
+    other_sources: getValue('other_sources'),
+  };
+
+  const exemptions = {
+    hra: getValue('hra'),
+    lta: getValue('lta'),
+    other: getValue('other_exemptions'),
   };
 
   const deductions = {
@@ -81,354 +97,343 @@ function calculateTax() {
     section_80CCD_1B: getValue('section_80CCD_1B'),
     section_80CCD_2: getValue('section_80CCD_2'),
     section_80G: getValue('section_80G'),
-    donation_type: document.getElementById('donation_type').value,
-    savings_interest: getValue('savings_interest')
+    savings_interest: getValue('savings_interest'),
   };
 
-
-  const exemptions = {
-    hra: getValue('hra'),
-    lta: getValue('lta'),
-    other: getValue('other_exemptions')
-  };
-
-  // Cap limits client-side
-  // 80C: ₹1.5 L
-  deductions.section_80C = Math.min(deductions.section_80C, 150000);
-
-  // 80CCD(1B): ₹50 000
-  deductions.section_80CCD_1B = Math.min(deductions.section_80CCD_1B, 50000);
-
-  // 80D (Health Insurance): ₹25 000 (< 60 yrs) or ₹50 000 (≥ 60 yrs)
-  const max80D = age >= 60 ? 50000 : 25000;
-  deductions.section_80D = Math.min(deductions.section_80D, max80D);
-
-  // 24(b) (Home Loan Interest): ₹2 L
-  deductions.section_24b = Math.min(deductions.section_24b, 200000);
-
-  // 80EEA (Affordable Housing Interest): ₹1.5 L
-  deductions.section_80eea = Math.min(deductions.section_80eea, 150000);
-
-  // Savings Interest (80TTA/80TTB): ₹10 000 (< 60 yrs) or ₹50 000 (≥ 60 yrs)
-  const maxSavings = age >= 60 ? 50000 : 10000;
-  deductions.savings_interest = Math.min(deductions.savings_interest, maxSavings);
-
-  // (Optional) You could also pre-cap 80G donation if you like,
-  // e.g. deductions.section_80G = Math.min(deductions.section_80G, gross_income * 0.10);
-
-
-  document.getElementById('calculateBtn').disabled = true;
+  const payload = { financial_year, age, income, exemptions, deductions };
 
   fetch('/calculate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ income, deductions, exemptions, age })
+    body: JSON.stringify(payload)
   })
     .then(res => res.json())
     .then(data => {
-      document.getElementById('calculateBtn').disabled = false;
-
       if (data.error) {
-        document.getElementById('result').innerHTML = `<p style="color:red;">${data.error}</p>`;
+        document.getElementById('result').innerHTML = `<div class="error">${data.error}</div>`;
         return;
       }
+      
+      renderResults(data, regimeToggle);
+      updateCompareChart(data, regimeToggle);
 
-      const resultContainer = document.getElementById('result');
-      resultContainer.innerHTML = '';
-
-      ['old', 'new'].forEach(reg => {
-        const section = document.createElement('div');
-        section.className = 'regime-block';
-        const r = data[reg];
-        section.innerHTML = `
-          <h3>${reg.toUpperCase()} Regime ${data.recommended === reg ? '<span style="color:green">(Recommended)</span>' : ''}</h3>
-          <p><strong>Final Tax Payable:</strong> ₹${r.final_tax.toLocaleString('en-IN')}</p>
-          <p><strong>Taxable Income:</strong> ₹${r.taxable_income.toLocaleString('en-IN')}</p>
-          <p><strong>Gross Income:</strong> ₹${r.gross_income.toLocaleString('en-IN')}</p>
-          <p><strong>Total Deductions:</strong> ₹${r.deductions_allowed.toLocaleString('en-IN')}</p>
-          <p><strong>Rebate:</strong> ₹${r.rebate.toLocaleString('en-IN')}</p>
-          <p><strong>Surcharge:</strong> ₹${r.surcharge.toLocaleString('en-IN')}</p>
-          <h4>Tax Slab Breakdown</h4>
-          <table>
-            <thead><tr><th>Slab Range (₹)</th><th>Rate</th><th>Tax</th></tr></thead>
-            <tbody>
-              ${r.tax_breakdown.map(row => `
-                <tr>
-                  <td>${row.range}</td>
-                  <td>${row.rate}</td>
-                  <td>₹${row.amount.toLocaleString('en-IN')}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        `;
-        resultContainer.appendChild(section);
+      if (isForecast) {
+        const params = {
+          financial_year,
+          base_income: Object.values(income).reduce((a, b) => a + b, 0),
+          cagr: getValue('forecast_income_cagr') || 9.4,
+          deduction_cagr: getValue('forecast_deduction_cagr') || 5,
+          inflation: getValue('forecast_inflation') || 4,
+          years: getValue('forecast_years') || 5,
+          age,
+          deductions,
+          exemptions
+        };
+        runForecast(params);
+      }
+      
+      // Scroll to results section
+      document.getElementById('result').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
       });
-
-      updateCompareChart(
-        data.new.gross_income,
-        data.new.taxable_income,
-        data.new.final_tax,
-        data.old.final_tax
-      );
-
-      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
     })
     .catch(err => {
       console.error(err);
-      alert("An error occurred. Please try again.");
-      document.getElementById('calculateBtn').disabled = false;
+      alert('An error occurred. Please try again.');
     });
 }
 
-function updateCompareChart(gross, taxable, newTax, oldTax) {
+function renderResults(data, regimeToggle) {
+  const container = document.getElementById('result');
+  container.innerHTML = '';
+  
+  // Recommendation banner
+  const rec = data.recommended;
+  const recTax = data[rec].final_tax;
+  const otherRegime = rec === 'old' ? 'new' : 'old';
+  const otherTax = data[otherRegime].final_tax;
+  const savings = Math.abs(recTax - otherTax);
+  
+  container.innerHTML += `
+    <div class="recommendation-banner">
+      <strong>RECOMMENDATION:</strong> <span class="highlight">${rec.toUpperCase()} REGIME</span>
+      <div>Save ₹${savings.toLocaleString('en-IN')} compared to ${otherRegime} regime</div>
+    </div>
+  `;
+  
+  // Regime breakdowns
+  ['old','new'].forEach(reg => {
+    if (regimeToggle !== 'both' && regimeToggle !== reg) return;
+    
+    const r = data[reg];
+    const div = document.createElement('div');
+    div.className = `result-card ${data.recommended === reg ? 'recommended' : ''}`;
+    div.innerHTML = `
+      <h3>${reg.toUpperCase()} REGIME</h3>
+      <div class="tax-row small">
+        <span>Gross Income</span>
+        <span>₹${r.gross_income.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row small">
+        <span>Total Deductions</span>
+        <span>₹${r.deductions_allowed.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row small">
+        <span>Taxable Income</span>
+        <span>₹${r.taxable_income.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row small">
+        <span>Tax Before Rebate</span>
+        <span>₹${(r.final_tax + r.surcharge - (r.final_tax * 0.04)).toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row small">
+        <span>Rebate (87A)</span>
+        <span>₹${r.rebate.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row small">
+        <span>Surcharge</span>
+        <span>₹${r.surcharge.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row small">
+        <span>Health & Education Cess (4%)</span>
+        <span>₹${(r.final_tax * 0.04).toLocaleString('en-IN')}</span>
+      </div>
+      <div class="tax-row total-tax">
+        <span>Total Tax Payable</span>
+        <span>₹${r.final_tax.toLocaleString('en-IN')}</span>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function updateCompareChart(data, regimeToggle) {
   const ctx = document.getElementById('compareChart').getContext('2d');
   if (compareChart) compareChart.destroy();
-
+  
+  const labels = [];
+  const vals = [];
+  const cols = [];
+  
+  if (regimeToggle !== 'new') {
+    labels.push('Old Regime');
+    vals.push(data.old.final_tax);
+    cols.push('#007AFF');
+  }
+  
+  if (regimeToggle !== 'old') {
+    labels.push('New Regime');
+    vals.push(data.new.final_tax);
+    cols.push('#34C759');
+  }
+  
   compareChart = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: ['Gross Income', 'Taxable Income', 'Tax (New Regime)', 'Tax (Old Regime)'],
+      labels: labels,
       datasets: [{
-        label: 'Amount (₹)',
-        data: [gross, taxable, newTax, oldTax],
-        backgroundColor: ['#4CAF50', '#FFC107', '#2196F3', '#9C27B0'],
-        borderColor: ['#388E3C', '#FFA000', '#1976D2', '#7B1FA2'],
-        borderWidth: 1
+        label: 'Tax Liability (₹)',
+        data: vals,
+        backgroundColor: cols,
+        borderRadius: 8,
+        borderWidth: 0
       }]
     },
     options: {
       responsive: true,
+      maintainAspectRatio: false,
       plugins: {
-        tooltip: { mode: 'index', intersect: false },
-        legend: { labels: { font: { size: 13 } } }
-      },
-      scales: {
-        x: {
-          title: { display: true, text: 'Income Type' },
-          grid: { color: '#e0e0e0' }
-        },
-        y: {
-          beginAtZero: true,
-          title: { display: true, text: 'Tax Amount (₹)' },
-          grid: { color: '#f0f0f0' },
-          ticks: {
-            callback: value => '₹' + value.toLocaleString('en-IN')
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `₹${ctx.raw.toLocaleString('en-IN')}`
           }
         }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { display: false },
+          ticks: { callback: value => '₹' + value.toLocaleString('en-IN') }
+        },
+        x: { grid: { display: false } }
       }
     }
   });
 }
 
-function runForecast(cagr, years) {
-  const base_income = getValue('salary') +
-                      getValue('house_property') +
-                      getValue('capital_gains') +
-                      getValue('business') +
-                      getValue('other_sources');
-
-  const age = parseInt(document.getElementById('age').value) || 0;
-  const deduction_cagr = parseFloat(document.getElementById('deduction_cagr').value) || 0;
-  const inflation = parseFloat(document.getElementById('inflation_rate').value) || 0;
-
-  const deductions = {
-    standard: document.getElementById('standard_deduction').checked,
-    section_80C: getValue('section_80C'),
-    section_80D: getValue('section_80D'),
-    section_80E: getValue('section_80E'),
-    section_24b: getValue('section_24b'),
-    section_80eea: getValue('section_80eea'),
-    section_80CCD_1B: getValue('section_80CCD_1B'),
-    section_80CCD_2: getValue('section_80CCD_2'),
-    section_80G: getValue('section_80G'),
-    donation_type: document.getElementById('donation_type').value,
-    savings_interest: getValue('savings_interest')
-  };
-
-  const exemptions = {
-    hra: getValue('hra'),
-    lta: getValue('lta'),
-    other: getValue('other_exemptions')
-  };
-
+function runForecast(params) {
   fetch('/forecast', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      base_income,
-      cagr,
-      years,
-      age,
-      deductions,
-      exemptions,
-      deduction_cagr,
-      inflation
-    })
+    body: JSON.stringify(params)
   })
-  .then(async res => {
-    let data;
-    try {
-      data = await res.json();
-    } catch (e) {
-      throw new Error("Invalid JSON response from server.");
-    }
-
-    if (!res.ok || data.error) {
-     
-      throw new Error(data.error || "Server responded with an error.");
-    }
-
-    showForecastChart(data, cagr, inflation);
-  })
-  .catch(err => {
-    console.error("Forecasting error:", err.message);
-    alert("Forecasting failed: " + err.message);
-  });
-
-
+    .then(r => r.json())
+    .then(data => showForecastChart(data, params))
+    .catch(err => {
+      console.error(err);
+      alert('Forecast failed. Please try again.');
+    });
 }
 
-function showForecastChart(data, cagr, inflation) {
-  const labels       = data.map(d => `Year ${d.year}`);
-  const oldTaxes     = data.map(d => d.old.tax);
-  const newTaxes     = data.map(d => d.new.tax);
-  const realIncomes  = data.map(d => d.real_income || null);
-  const alerts       = data.map(d => d.old.slab_alert || d.new.slab_alert || '');
-  const ageAlerts    = data.map(d => d.age_alert || '');
-
-  const savings = data.map(d => ({
-    year: d.year,
-    amount: Math.abs(d.old.tax - d.new.tax),
-    better: d.old.tax < d.new.tax ? 'Old' : 'New'
-  }));
-
+function showForecastChart(data, params) {
+  const years = data.map(d => 'Year ' + d.year);
+  const oldTax = data.map(d => d.old.tax);
+  const newTax = data.map(d => d.new.tax);
+  
+  // Calculate real income (inflation-adjusted)
+  const realIncome = [];
+  for (let i = 0; i < data.length; i++) {
+    // Apply inflation adjustment to income
+    realIncome.push(data[i].income / Math.pow(1 + params.inflation/100, i));
+  }
+  
   const ctx = document.getElementById('forecastChart').getContext('2d');
   if (forecastChart) forecastChart.destroy();
-
+  
   forecastChart = new Chart(ctx, {
     type: 'line',
     data: {
-      labels,
+      labels: years,
       datasets: [
         {
           label: 'Old Regime Tax',
-          data: oldTaxes,
-          borderColor: '#ff5722',
-          backgroundColor: 'rgba(255, 87, 34, 0.1)',
+          data: oldTax,
+          borderColor: '#007AFF',
+          backgroundColor: 'rgba(0, 122, 255, 0.1)',
           tension: 0.3,
-          fill: false
+          fill: true
         },
         {
           label: 'New Regime Tax',
-          data: newTaxes,
-          borderColor: '#4caf50',
-          backgroundColor: 'rgba(76, 175, 80, 0.1)',
+          data: newTax,
+          borderColor: '#34C759',
+          backgroundColor: 'rgba(52, 199, 89, 0.1)',
           tension: 0.3,
-          fill: false
+          fill: true
         },
-        ...(realIncomes.some(v => v !== null) ? [{
-          label: "Real Income (Today’s ₹)",
-          data: realIncomes,
-          borderColor: '#3f51b5',
-          backgroundColor: 'rgba(63, 81, 181, 0.05)',
+        {
+          label: 'Inflation Adj Inc',
+          data: realIncome,
+          borderColor: '#6255f5',
+          borderDash: [5, 5],
+          backgroundColor: 'transparent',
           tension: 0.3,
-          fill: false
-        }] : [])
+          yAxisID: 'y1'
+        }
       ]
     },
     options: {
       responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index' },
+      scales: {
+        y: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+          title: { text: 'Tax Amount (₹)', display: true },
+          grid: { display: true },
+          ticks: { callback: value => '₹' + value.toLocaleString('en-IN') }
+        },
+        y1: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          title: { text: 'Income (₹)', display: true },
+          grid: { drawOnChartArea: false },
+          ticks: { callback: value => '₹' + value.toLocaleString('en-IN') }
+        },
+        x: { grid: { display: false } }
+      },
       plugins: {
         tooltip: {
           callbacks: {
-            afterBody: function(context) {
-              const idx = context[0].dataIndex;
-              const messages = [];
-              if (alerts[idx])    messages.push(alerts[idx]);
-              if (ageAlerts[idx]) messages.push(ageAlerts[idx]);
-              return messages;
+            label: ctx => {
+              let label = ctx.dataset.label || '';
+              if (label) label += ': ';
+              label += '₹' + ctx.raw.toLocaleString('en-IN');
+              return label;
             }
-          }
-        }
-      },
-      scales: {
-        x: {
-          title: { display: true, text: 'Year' },
-          grid: { color: '#e0e0e0' }
-        },
-        y: {
-          beginAtZero: true,
-          title: { display: true, text: 'Tax Amount (₹)' },
-          grid: { color: '#f0f0f0' },
-          ticks: {
-            callback: value => '₹' + value.toLocaleString('en-IN')
           }
         }
       }
     }
   });
-
-  // Final year summary
-  const finalOld = oldTaxes[oldTaxes.length - 1];
-  const finalNew = newTaxes[newTaxes.length - 1];
-  let betterRegime = "New";
-  let savedAgainst = "Old";
-  let savingAmount = finalOld - finalNew;
-
-  if (finalOld < finalNew) {
-    betterRegime = "Old";
-    savedAgainst = "New";
-    savingAmount = finalNew - finalOld;
-  }
-
-  // Cumulative summary
-  const totalSavings = savings.reduce((sum, s) => sum + s.amount, 0);
-  const oldWins = savings.filter(s => s.better === 'Old').length;
-  const newWins = savings.filter(s => s.better === 'New').length;
-
-  document.getElementById('forecastSummary').innerHTML = `
-    <div class="summary-box">
-      <h4>Forecast Analysis</h4>
-      <p><strong>CAGR Applied:</strong> ${cagr}% annual income growth</p>
-      <p><strong>Inflation Rate:</strong> ${inflation}%</p>
-      <p><strong>Real CAGR:</strong> ${(100 * ((1 + cagr / 100) / (1 + inflation / 100) - 1)).toFixed(2)}%</p>
-      <p><strong>Tax Slab Movement:</strong> Watch for alerts when nearing new slabs or age thresholds.</p>
-      <ul>
-        ${savings.map(s => `<li>Year ${s.year}: Save ₹${s.amount.toLocaleString('en-IN')} using <strong>${s.better}</strong> regime</li>`).join('')}
-      </ul>
-      <p><strong>Total Cumulative Savings over ${savings.length} years:</strong> ₹${totalSavings.toLocaleString('en-IN')}</p>
-      <p style="font-size: 1.05em;">
-        Final Year Advice: Save <strong>₹${savingAmount.toLocaleString('en-IN')}</strong> by choosing <strong>${betterRegime}</strong> over <strong>${savedAgainst}</strong>.
-      </p></div>`;
-   
-
+  
+  // Generate forecast summary
+  generateForecastSummary(data, params);
+  
+  // Scroll to results section
+  document.getElementById('result').scrollIntoView({ 
+    behavior: 'smooth', 
+    block: 'start' 
+  });
 }
 
-function startForecast() {
-  const cagr = parseFloat(document.getElementById('forecastCAGR').value);
-  const years = parseInt(document.getElementById('forecastYears').value);
-
-  if (isNaN(cagr) || cagr < 0 || cagr > 30) {
-    alert("Please enter a valid CAGR between 0% and 30%");
-    return;
-  }
-  if (isNaN(years) || years < 1 || years > 15) {
-    alert("Forecast duration must be between 1 and 15 years.");
-    return;
-  }
-
-  closeModal();
-  runForecast(cagr, years);
+function generateForecastSummary(data, params) {
+  const summary = document.getElementById('forecastSummary');
+  let totalOldTax = 0;
+  let totalNewTax = 0;
+  
+  data.forEach(year => {
+    totalOldTax += year.old.tax;
+    totalNewTax += year.new.tax;
+  });
+  
+  const savings = Math.abs(totalOldTax - totalNewTax);
+  const betterRegime = totalOldTax < totalNewTax ? 'OLD' : 'NEW';
+  const worseRegime = totalOldTax < totalNewTax ? 'NEW' : 'OLD';
+  
+  const realCAGR = (1 + params.cagr/100) / (1 + params.inflation/100) - 1;
+  
+  summary.innerHTML = `
+    <div class="forecast-summary-card">
+      <h3>FORECAST ANALYSIS</h3>
+      
+      <div class="summary-row">
+        <span>Project Duration:</span>
+        <span>${params.years} years</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Income Growth (CAGR):</span>
+        <span>${params.cagr}%</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Deduction Growth:</span>
+        <span>${params.deduction_cagr}%</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Inflation Rate:</span>
+        <span>${params.inflation}%</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Real Income Growth:</span>
+        <span>${(realCAGR * 100).toFixed(1)}%</span>
+      </div>
+      
+      <div class="summary-row highlight">
+        <span>RECOMMENDED REGIME:</span>
+        <span>${betterRegime}</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Cumulative Tax Savings:</span>
+        <span>₹${savings.toLocaleString('en-IN')}</span>
+      </div>
+      
+      <div class="summary-advice">
+        Choosing the <strong>${betterRegime} regime</strong> over ${worseRegime} will save you
+        <strong>₹${savings.toLocaleString('en-IN')}</strong> over ${params.years} years
+      </div>
+    </div>
+  `;
 }
 
-// Close modal when clicking outside the modal content
-window.addEventListener('click', function(e) {
-  const modal = document.getElementById('forecastModal');
-  const content = document.querySelector('.modal-content');
-  if (e.target === modal) {
-    modal.style.display = 'none';
-  }
-});
 
 
