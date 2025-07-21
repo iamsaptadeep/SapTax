@@ -226,9 +226,8 @@ body {
     border-radius: 6px;
     line-height: 1.4;
   }
-  
+    
   button {
-    background-color: var(--primary);
     color: white;
     border: none;
     border-radius: 8px;
@@ -238,25 +237,53 @@ body {
     cursor: pointer;
     width: 100%;
     margin-bottom: 0.65rem;
-    transition: background-color 0.2s;
     min-height: 48px;
     touch-action: manipulation;
+    transition: all 0.3s ease; /* Enhanced transition for multiple properties */
   }
-  
-  button:hover, button:active {
-    background-color: var(--primary-dark);
+
+  /* Main button (non-accent) with gradient */
+  button:not(.accent) {
+    background: linear-gradient(135deg, var(--primary), #1E3A8A);
+    position: relative;
+    overflow: hidden; /* Required for pseudo-element overlay */
+    z-index: 1; /* Ensure text stays above overlay */
   }
-  
+
+  /* Main button hover/active effect using overlay */
+  button:not(.accent)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.15); /* Dark overlay */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  button:not(.accent):hover::after,
+  button:not(.accent):active::after {
+    opacity: 1;
+  }
+
   button.accent {
     background-color: transparent;
     color: var(--primary);
     border: 1px solid var(--primary);
+    transition: background-color 0.3s ease; /* Smooth transition for background */
   }
-  
-  button.accent:hover, button.accent:active {
-    background-color: rgba(0, 136, 255, 0.1);
+
+  /* Accent button hover states */
+  button.accent:hover,
+  button.accent:active {
+    background: linear-gradient(135deg, var(--primary), #1E3A8A);
+    color: white;
+    transition: background-color 0.2s ease;
   }
-  
+    
   .deduction-item {
     margin-bottom: 1.2rem;
   }
@@ -384,26 +411,30 @@ body {
     overflow: hidden;
   }
   
+
   .year-selector {
     display: flex;
     gap: 0.5rem;
     margin-bottom: 1rem;
-    flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    overflow: visible;
   }
-  
+
   .year-selector::-webkit-scrollbar {
-    height: 3px;
+    height: 4px;
   }
-  
   .year-selector::-webkit-scrollbar-thumb {
     background: #ddd;
     border-radius: 2px;
   }
-  
+
   .year-option {
-    flex: 1;
+    flex: 1 0 auto;
     min-width: 110px;
     padding: 0.7rem;
     background: white;
@@ -411,66 +442,80 @@ body {
     border-radius: 8px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s;
+    scroll-snap-align: start;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
     font-size: clamp(0.85rem, 3vw, 0.95rem);
     min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: none;
   }
-  
+
+  .year-option:hover {
+    transform: translateY(-2px);
+  }
+
   .year-option.active {
     background-color: var(--primary);
-    color: white;
+    color: #fff;
     border-color: var(--primary);
   }
-  
 
-  /* Container spans 100% width of its parent */
-.regime-toggle {
-  display: flex;
-  width: 100%;
-  background: #f0f7ff;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  /* remove the extra bottom‐padding hack */
-  padding: 3px;
-  gap: 3px;
-}
 
-/* Each button grows equally */
-.regime-btn {
-  flex: 1;               /* ← new */
-  text-align: center;
-  padding: 0.7rem 0;     /* vertical padding only */
-  border-radius: 6px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  font-size: clamp(0.85rem, 3vw, 0.95rem);
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  border: 1px solid transparent; /* so active state can recolor border */
-}
-
-.regime-btn.active {
-  background-color: var(--primary);
-  color: white;
-}
-
-  
-  .regime-toggle::-webkit-scrollbar {
-    height: 3px;
+  /* Regime Toggle */
+  .regime-toggle {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    padding: 3px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    background: #f0f7ff;
+    overflow: visible;
   }
-  
+
+  .regime-toggle::-webkit-scrollbar {
+    height: 4px;
+  }
   .regime-toggle::-webkit-scrollbar-thumb {
     background: #ddd;
     border-radius: 2px;
   }
-  
+
+  .regime-btn {
+    flex: 1 0 auto;
+    scroll-snap-align: start;
+    text-align: center;
+    padding: 0.7rem 0;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    font-size: clamp(0.85rem, 3vw, 0.95rem);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .regime-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .regime-btn.active {
+    background-color: var(--primary);
+    color: #fff;
+    /* no shadow */
+  }
+
   .recommendation-banner {
     background: linear-gradient(135deg, var(--primary), #1E3A8A);
     color: white;
@@ -709,12 +754,11 @@ body {
   </style>
   
 
-
 </head>
 <body>
   <header class="page-heading">
     <h1>SapTax – Smart Tax Calculator</h1>
-    <p>Compare old vs new tax regimes for FY 2024‑25 &amp; FY 2025‑26 <br> Forecast future liabilities with built-in income-growth and inflation modeling</p>
+    <p>Smarter Tax Planning with Income Growth and Inflation Insights</p>
   </header>
 
   <div class="container">
@@ -827,6 +871,29 @@ body {
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="/static/script.js" defer></script>
+  <script>
+  // Disable right-click
+  window.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Disable F12 and common DevTools shortcuts
+  window.addEventListener('keydown', function(e) {
+    if (
+      e.key === "F12" ||
+      (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+      (e.ctrlKey && e.key.toUpperCase() === 'U')
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
+  </script>
+
 
 </body>
 </html>
+
+
+
+
+
+
