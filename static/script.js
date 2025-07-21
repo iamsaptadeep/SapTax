@@ -1,45 +1,72 @@
-// static/script.js
-
+// FIXED JavaScript (replace existing script)
 document.addEventListener('DOMContentLoaded', () => {
   // Year & Regime toggles
-  document.querySelectorAll('.year-option').forEach(opt => {
-    opt.addEventListener('click', () => {
-      document.querySelectorAll('.year-option').forEach(o => o.classList.remove('active'));
-      opt.classList.add('active');
+  function setupToggle(selector, activeClass = 'active') {
+    document.querySelectorAll(selector).forEach(element => {
+      element.addEventListener('click', () => {
+        document.querySelectorAll(selector).forEach(el => el.classList.remove(activeClass));
+        element.classList.add(activeClass);
+      });
     });
-  });
-  
-  document.querySelectorAll('.regime-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.regime-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    });
-  });
+  }
+
+  setupToggle('.year-option');
+  setupToggle('.regime-btn');
+
+  // Improved scrolling function 
+  function scrollToResultsIfMobile() {
+    if (window.innerWidth <= 768) {
+      setTimeout(() => {
+        const resultsPanel = document.getElementById('resultsContainer');
+        if (resultsPanel) {
+          const headerOffset = 70;
+          const elementPosition = resultsPanel.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }, 50);
+    }
+  }
 
   // Calculate button
-  document.getElementById('calculateBtn').addEventListener('click', () => calculateTax(false));
+  document.getElementById('calculateBtn').addEventListener('click', () => {
+    calculateTax(false);
+    scrollToResultsIfMobile();
+  });
 
-  // Forecast button
+  // Forecast button (open modal)
   document.getElementById('forecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'flex';
   });
 
-  // Modal handlers
+  // Modal: Cancel
   document.getElementById('cancelForecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'none';
   });
-  
+
   document.getElementById('startForecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'none';
     calculateTax(true);
+    scrollToResultsIfMobile(); 
   });
-  
+
   window.addEventListener('click', e => {
     if (e.target.id === 'forecastModal') {
       document.getElementById('forecastModal').style.display = 'none';
     }
   });
 });
+
+// Security improvement for innerHTML usage (add to your script.js)
+function safeSetInnerHTML(element, content) {
+  const sanitized = content.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  element.innerHTML = sanitized;
+}
+
 
 let compareChart = null;
 let forecastChart = null;

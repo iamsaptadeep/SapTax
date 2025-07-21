@@ -45,6 +45,7 @@
     --warning: #FF9500;
     --dynamic-island-height: max(env(safe-area-inset-top), 24px);
     --safe-area-bottom: max(env(safe-area-inset-bottom), 16px);
+    --header-padding-top: calc(var(--dynamic-island-height) + 0.5rem);
   }
   
   * {
@@ -87,7 +88,8 @@ body {
   background: linear-gradient(135deg, var(--primary), #1E3A8A);
   color: white;
   /* add the safe-area here: */
-  padding-top: max(env(safe-area-inset-top, 0px), 24px) + 0.5rem;
+  /* padding-top: max(env(safe-area-inset-top, 0px), 24px) + 0.5rem; */
+  padding: var(--header-padding-top) 0.8rem 1rem 0.8rem;
   padding-right: 0.8rem;
   padding-bottom: 1rem;
   padding-left: 0.8rem;
@@ -648,7 +650,8 @@ body {
     
     .page-heading {
       padding: 0.7rem 0.6rem 0.8rem;
-      padding-top: calc(var(--dynamic-island-height) + 0.5rem);
+      padding-top: calc(var(--dynamic-island-height) + 0.8rem);
+      --header-padding-top: calc(var(--dynamic-island-height) + 0.8rem);
     }
     
     .chart-container {
@@ -832,7 +835,7 @@ body {
       </div>
 
       <!-- RIGHT PANEL -->
-      <div class="right">
+      <div class="right" id="resultsContainer">
         <h2>Tax Calculation Results</h2>
         <!-- Total Tax Display -->
         <div id="result"></div>
@@ -891,9 +894,6 @@ body {
 
 </body>
 </html>
-
-
-
 
 
 
