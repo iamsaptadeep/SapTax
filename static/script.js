@@ -1,59 +1,61 @@
-// FIXED JavaScript (replace existing script)
-document.addEventListener('DOMContentLoaded', () => {
-  // Year & Regime toggles
-  function setupToggle(selector, activeClass = 'active') {
-    document.querySelectorAll(selector).forEach(element => {
-      element.addEventListener('click', () => {
-        document.querySelectorAll(selector).forEach(el => el.classList.remove(activeClass));
-        element.classList.add(activeClass);
-      });
-    });
-  }
+// static/script.js
 
+document.addEventListener('DOMContentLoaded', () => {
+  // Year & Regime toggles helper
+  function setupToggle(selector, activeClass = 'active') {
+    document.querySelectorAll(selector).forEach(el =>
+      el.addEventListener('click', () => {
+        document.querySelectorAll(selector).forEach(i => i.classList.remove(activeClass));
+        el.classList.add(activeClass);
+      })
+    );
+  }
   setupToggle('.year-option');
   setupToggle('.regime-btn');
 
-  // Improved scrolling function 
+  // Improved scrolling function
   function scrollToResultsIfMobile() {
     if (window.innerWidth <= 768) {
       setTimeout(() => {
-        const resultsPanel = document.getElementById('resultsContainer');
-        if (resultsPanel) {
-          const headerOffset = 70;
-          const elementPosition = resultsPanel.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }, 50);
+        const resultsPanel =
+          document.getElementById('result') ||
+          document.querySelector('.right');
+        if (!resultsPanel) return;
+
+        const headerOffset = 70; 
+        const rect = resultsPanel.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const targetY = rect.top + scrollTop - headerOffset;
+
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }, 100);
     }
   }
 
-  // Calculate button
+  // Calculate Tax button
   document.getElementById('calculateBtn').addEventListener('click', () => {
     calculateTax(false);
     scrollToResultsIfMobile();
   });
 
-  // Forecast button (open modal)
+  // Forecast-Tax modal open
   document.getElementById('forecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'flex';
   });
 
-  // Modal: Cancel
+  // Forecast modal cancel
   document.getElementById('cancelForecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'none';
   });
 
+  // Start Forecast button
   document.getElementById('startForecastBtn').addEventListener('click', () => {
     document.getElementById('forecastModal').style.display = 'none';
     calculateTax(true);
-    scrollToResultsIfMobile(); 
+    scrollToResultsIfMobile();
   });
 
+  // Close modal when clicking outside content
   window.addEventListener('click', e => {
     if (e.target.id === 'forecastModal') {
       document.getElementById('forecastModal').style.display = 'none';
@@ -61,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Security improvement for innerHTML usage (add to your script.js)
+// Security helper for innerHTML
 function safeSetInnerHTML(element, content) {
   const sanitized = content.replace(/</g, "&lt;").replace(/>/g, "&gt;");
   element.innerHTML = sanitized;
