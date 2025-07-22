@@ -230,7 +230,7 @@ def compute_tax_by_regime(regime, ti, financial_year='2024-25'):
             income_in_slab = min(ti, limit) - prev
             tax += income_in_slab * rate
         prev = limit
-    return round(tax, 2)
+    return round(tax, 2), []
 
 
 def compute_rebate(regime, ti, tax, financial_year='2024-25'):
