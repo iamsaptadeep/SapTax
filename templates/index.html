@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
   <title>SapTax – Smart Tax Calculator</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ9BL3GS41"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}    gtag('js', new Date());    gtag('config', 'G-GQ9BL3GS41');
+    function gtag(){dataLayer.push(arguments);}    
+    gtag('js', new Date());    
+    gtag('config', 'G-GQ9BL3GS41');
   </script>
   <link rel="canonical" href="https://saptax.tech/" />
   <meta name="description" content="SapTax is India's smart income tax calculator—compare old vs new regime, get slab-wise breakdown, and forecast future taxes.">
@@ -27,735 +28,707 @@
   <meta name="twitter:site" content="@iamsaptadeep">
   <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-
   <style>
-  :root {
-    --primary: #0088ff;
-    --primary-dark: #0066cc;
-    --success: #34c759;
-    --background: #F5F7FA;
-    --card-bg: #FFFFFF;
-    --text: #333333;
-    --text-dark: #222222;
-    --text-light: #666666;
-    --border: #E0E0E0;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --radius: 10px;
-    --warning: #FF9500;
-    --dynamic-island-height: max(env(safe-area-inset-top), 24px);
-    --safe-area-bottom: max(env(safe-area-inset-bottom), 16px);
-    --header-padding-top: calc(var(--dynamic-island-height) + 0.5rem);
-  }
-  
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  html, body {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background-color: var(--background);
-  height: 100%;
-  overflow-x: hidden;
-}
-
-
-
-  html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--background);
-  overflow-x: hidden;
-}
-
-/* body has no top‐padding any more */
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-/* header eats into the notch/safe‑area */
-.page-heading {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--primary), #1E3A8A);
-  color: white;
-  /* add the safe-area here: */
-  /* padding-top: max(env(safe-area-inset-top, 0px), 24px) + 0.5rem; */
-  padding: var(--header-padding-top) 0.8rem 1rem 0.8rem;
-  padding-right: 0.8rem;
-  padding-bottom: 1rem;
-  padding-left: 0.8rem;
-  text-align: center;
-  margin-bottom: 1rem;
-  border-bottom-left-radius: var(--radius);
-  border-bottom-right-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-  
-  .dynamic-island {
-    position: absolute;
-    top: 0.8rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 110px;
-    height: 32px;
-    background-color: black;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 0.7rem;
-    font-weight: 500;
-    z-index: 10;
-  }
-  
-  .page-heading h1 {
-    font-size: clamp(1.25rem, 4vw, 1.6rem);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-  }
-  
-  .page-heading p {
-    font-size: clamp(0.8rem, 3vw, 0.9rem);
-    max-width: 800px;
-    margin: 0 auto 0.3rem;
-    opacity: 0.9;
-  }
-  
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 0.8rem;
-  }
-  
-  .content {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  @media (min-width: 768px) {
-    .content {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  
-  .left, .right {
-    background-color: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 1.2rem;
-    contain: layout paint style;
-  }
-  
-  h2 {
-    color: var(--text-dark);
-    font-size: clamp(1.15rem, 3.5vw, 1.3rem);
-    font-weight: 600;
-    margin-bottom: 1rem;
-  }
-  
-  h3 {
-    color: var(--text-dark);
-    margin: 1.2rem 0 0.8rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(1.05rem, 3vw, 1.15rem);
-    font-weight: 600;
-  }
-  
-  h3:first-child {
-    margin-top: 0;
-  }
-  
-  label {
-    display: block;
-    font-size: clamp(0.85rem, 3vw, 0.9rem);
-    font-weight: 500;
-    margin-bottom: 0.4rem;
-    color: var(--text);
-  }
-  
-  input, select {
-    width: 100%;
-    padding: 0.85rem;
-    margin-bottom: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: clamp(0.95rem, 3.5vw, 1.05rem);
-    background-color: var(--card-bg);
-    transition: border-color 0.2s;
-    min-height: 48px;
-  }
-  
-  input:focus, select:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.1);
-  }
-  
-  input[type="number"] {
-    -moz-appearance: textfield;
-  }
-  
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  
-  input::placeholder {
-    color: #999;
-    font-size: 0.9rem;
-  }
-  
-  .info-text {
-    font-size: clamp(0.75rem, 3vw, 0.85rem);
-    color: var(--text-light);
-    margin-bottom: 0.9rem;
-    background-color: #f0f7ff;
-    padding: 0.65rem;
-    border-radius: 6px;
-    line-height: 1.4;
-  }
-    
-  button {
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 0.95rem;
-    font-size: clamp(0.95rem, 3.5vw, 1.05rem);
-    font-weight: 500;
-    cursor: pointer;
-    width: 100%;
-    margin-bottom: 0.65rem;
-    min-height: 48px;
-    touch-action: manipulation;
-    transition: all 0.3s ease; /* Enhanced transition for multiple properties */
-  }
-
-  /* Main button (non-accent) with gradient */
-  button:not(.accent) {
-    background: linear-gradient(135deg, var(--primary), #1E3A8A);
-    position: relative;
-    overflow: hidden; /* Required for pseudo-element overlay */
-    z-index: 1; /* Ensure text stays above overlay */
-  }
-
-  /* Main button hover/active effect using overlay */
-  button:not(.accent)::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.15); /* Dark overlay */
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: -1;
-  }
-
-  button:not(.accent):hover::after,
-  button:not(.accent):active::after {
-    opacity: 1;
-  }
-
-  button.accent {
-    background-color: transparent;
-    color: var(--primary);
-    border: 1px solid var(--primary);
-    transition: background-color 0.3s ease; /* Smooth transition for background */
-  }
-
-  /* Accent button hover states */
-  button.accent:hover,
-  button.accent:active {
-    background: linear-gradient(135deg, var(--primary), #1E3A8A);
-    color: white;
-    transition: background-color 0.2s ease;
-  }
-    
-  .deduction-item {
-    margin-bottom: 1.2rem;
-  }
-  
-  .deduction-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.6rem;
-  }
-  
-  .deduction-checkbox input {
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    flex-shrink: 0;
-  }
-  
-  .deduction-checkbox label {
-    margin-bottom: 0;
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-  }
-  
-  details {
-    margin-bottom: 1.2rem;
-  }
-  
-  summary {
-    font-weight: 500;
-    color: var(--primary);
-    cursor: pointer;
-    padding: 0.6rem 0;
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  
-  summary::marker {
-    display: none;
-  }
-  
-  summary::after {
-    content: "›";
-    display: inline-block;
-    font-size: 1.3rem;
-    transform: rotate(90deg);
-    transition: transform 0.2s;
-  }
-  
-  details[open] summary::after {
-    transform: rotate(270deg);
-  }
-  
-  .tax-footer {
-    text-align: center;
-    padding: 1.5rem 0.8rem;
-    font-size: clamp(0.8rem, 3vw, 0.85rem);
-    color: var(--text-light);
-    background-color: white;
-    border-top: 1px solid var(--border);
-    padding-bottom: calc(var(--safe-area-bottom) + 0.8rem);
-    contain: layout paint style;
-  }
-  
-  .tax-footer p {
-    max-width: 800px;
-    margin: 0 auto 0.8rem;
-  }
-  
-  .tax-footer a {
-    color: var(--primary);
-    text-decoration: none;
-  }
-  
-  .tax-footer a:hover {
-    text-decoration: underline;
-  }
-  
-  /* Results section */
-  #result {
-    margin-top: 1.2rem;
-  }
-  
-  .result-card {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 1.2rem;
-    margin-bottom: 1rem;
-    box-shadow: var(--shadow);
-    border-left: 3px solid var(--primary);
-  }
-  
-  .result-card h3 {
-    margin-top: 0;
-    padding-bottom: 0.4rem;
-    border-bottom: none;
-    font-size: clamp(1.05rem, 3.5vw, 1.2rem);
-    color: var(--text-dark);
-  }
-  
-  .tax-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.65rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-  }
-  
-  .tax-row:last-child {
-    border-bottom: none;
-    font-weight: 600;
-    padding-top: 0.65rem;
-  }
-  
-  .recommended {
-    background-color: #f0fff4;
-    border-left-color: var(--success);
-  }
-  
-  .chart-container {
-    margin-top: 1.2rem;
-    height: 220px;
-    max-width: 100%;
-    overflow: hidden;
-  }
-  
-
-  .year-selector {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    background: #fff;
-    overflow: visible;
-  }
-
-  .year-selector::-webkit-scrollbar {
-    height: 4px;
-  }
-  .year-selector::-webkit-scrollbar-thumb {
-    background: #ddd;
-    border-radius: 2px;
-  }
-
-  .year-option {
-    flex: 1 0 auto;
-    min-width: 110px;
-    padding: 0.7rem;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    text-align: center;
-    cursor: pointer;
-    scroll-snap-align: start;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: none;
-  }
-
-  .year-option:hover {
-    transform: translateY(-2px);
-  }
-
-  .year-option.active {
-    background-color: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-
-  /* Regime Toggle */
-  .regime-toggle {
-    display: flex;
-    gap: 3px;
-    margin-bottom: 1rem;
-    overflow-x: auto;
-    padding: 3px;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 12px;
-    background: #f0f7ff;
-    overflow: visible;
-  }
-
-  .regime-toggle::-webkit-scrollbar {
-    height: 4px;
-  }
-  .regime-toggle::-webkit-scrollbar-thumb {
-    background: #ddd;
-    border-radius: 2px;
-  }
-
-  .regime-btn {
-    flex: 1 0 auto;
-    scroll-snap-align: start;
-    text-align: center;
-    padding: 0.7rem 0;
-    border-radius: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    border: 1px solid transparent;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .regime-btn:hover {
-    transform: translateY(-1px);
-  }
-
-  .regime-btn.active {
-    background-color: var(--primary);
-    color: #fff;
-    /* no shadow */
-  }
-
-  .recommendation-banner {
-    background: linear-gradient(135deg, var(--primary), #1E3A8A);
-    color: white;
-    padding: 0.9rem;
-    border-radius: var(--radius);
-    margin-bottom: 1.2rem;
-    text-align: center;
-    box-shadow: var(--shadow);
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-  }
-
-  .recommendation-banner .highlight {
-    font-weight: 700;
-    text-transform: uppercase;
-    background-color: rgba(255, 255, 255, 0.2);
-    padding: 0.3rem 0.6rem;
-    border-radius: 5px;
-    font-size: clamp(0.9rem, 3.5vw, 1rem);
-    display: inline-block;
-    margin: 0.4rem 0;
-  }
-
-  .tax-row.small {
-    font-size: clamp(0.8rem, 3vw, 0.85rem);
-    color: #666;
-  }
-
-  .tax-row.total-tax {
-    background-color: #f0f7ff;
-    border-radius: 6px;
-    padding: 0.9rem;
-    margin-top: 0.8rem;
-    font-weight: 700;
-    font-size: clamp(1.05rem, 3.5vw, 1.15rem);
-  }
-
-  .forecast-summary-card {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 1.2rem;
-    margin-top: 1.2rem;
-    box-shadow: var(--shadow);
-    border-left: 3px solid var(--primary);
-  }
-
-  .forecast-summary-card h3 {
-    margin-top: 0;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(1.05rem, 3.5vw, 1.2rem);
-    color: var(--text-dark);
-  }
-
-  .summary-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-  }
-
-  .summary-row.highlight {
-    font-weight: 700;
-    font-size: clamp(1.05rem, 3.5vw, 1.15rem);
-    color: var(--text-dark);
-    border-bottom: none;
-    background-color: #f0fff4;
-    padding: 0.9rem;
-    border-radius: 6px;
-    margin-top: 0.8rem;
-  }
-
-  .summary-advice {
-    margin-top: 1.2rem;
-    padding: 1rem;
-    background-color: #f8f9fa;
-    border-radius: 6px;
-    border-left: 3px solid var(--warning);
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-    line-height: 1.4;
-  }
-
-  .error {
-    background-color: #ffebee;
-    color: #c62828;
-    padding: 1rem;
-    border-radius: var(--radius);
-    margin-bottom: 1.2rem;
-    border-left: 3px solid #c62828;
-    font-size: clamp(0.85rem, 3vw, 0.95rem);
-  }
-  
-  /* Modal styles */
-  .modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4);
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: var(--dynamic-island-height) env(safe-area-inset-right) 
-             0 env(safe-area-inset-left);
-  }
-  
-  .modal-content {
-    background: white;
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    width: 90%;
-    max-width: 500px;
-    box-shadow: var(--shadow);
-    margin: auto;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  
-  /* Mobile-specific optimizations */
-  @media (max-width: 768px) {
-    .container {
-      padding: 0 0.6rem;
+    :root {
+      --primary: #0088ff;
+      --primary-dark: #0066cc;
+      --success: #34c759;
+      --background: #F5F7FA;
+      --card-bg: #FFFFFF;
+      --text: #333333;
+      --text-dark: #222222;
+      --text-light: #666666;
+      --border: #E0E0E0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --radius: 10px;
+      --warning: #FF9500;
+      --dynamic-island-height: max(env(safe-area-inset-top), 24px);
+      --safe-area-bottom: max(env(safe-area-inset-bottom), 16px);
+      --header-padding-top: calc(var(--dynamic-island-height) + 0.5rem);
     }
     
-    .left, .right {
-      padding: 1rem;
-    }
-    
-    .page-heading {
-      padding: 0.7rem 0.6rem 0.8rem;
-      padding-top: calc(var(--dynamic-island-height) + 0.8rem);
-      --header-padding-top: calc(var(--dynamic-island-height) + 0.8rem);
-    }
-    
-    .chart-container {
-      height: 200px;
-    }
-    
-    .year-option {
-      min-width: 100px;
-      padding: 0.6rem;
-      min-height: 42px;
-    }
-    
-    .regime-btn {
-      min-width: 80px;
-      padding: 0.6rem;
-      min-height: 42px;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .year-selector {
-      gap: 0.4rem;
-    }
-    
-    .regime-toggle {
-      gap: 0.25rem;
-    }
-    
-    .page-heading h1 {
-      font-size: 1.25rem;
-    }
-    
-    input, select {
-      min-height: 46px;
-      padding: 0.8rem;
-    }
-    
-    button {
-      min-height: 46px;
-      padding: 0.85rem;
-    }
-    
-    .tax-footer {
-      padding: 1.2rem 0.6rem;
-      padding-bottom: calc(var(--safe-area-bottom) + 0.8rem);
-    }
-    
-    .result-card,
-    .forecast-summary-card {
-      padding: 1rem;
-    }
-  }
-  
-  /* iPhone Dynamic Island safe areas */
-  @supports (padding: max(0px)) {
-    .page-heading, .modal {
-      padding-top: calc(var(--dynamic-island-height) + 0.5rem);
-    }
-  }
-  
-  /* Print styles */
-  @media print {
-    .page-heading, .left, button, .regime-toggle, .year-selector {
-      display: none;
-    }
-    
-    .right {
-      width: 100%;
-      box-shadow: none;
+    * {
+      box-sizing: border-box;
+      margin: 0;
       padding: 0;
     }
     
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .page-heading {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary), #1E3A8A);
+      color: white;
+      padding: var(--header-padding-top) 0.8rem 1rem 0.8rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    
     .dynamic-island {
+      position: absolute;
+      top: 0.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 32px;
+      background-color: black;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 500;
+      z-index: 10;
+    }
+    
+    .page-heading h1 {
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-heading p {
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
+      max-width: 800px;
+      margin: 0 auto 0.3rem;
+      opacity: 0.9;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.8rem;
+    }
+    
+    .content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .content {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .left, .right {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+      contain: layout paint style;
+    }
+    
+    h2 {
+      color: var(--text-dark);
+      font-size: clamp(1.15rem, 3.5vw, 1.3rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      color: var(--text-dark);
+      margin: 1.2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(1.05rem, 3vw, 1.15rem);
+      font-weight: 600;
+    }
+    
+    h3:first-child {
+      margin-top: 0;
+    }
+    
+    label {
+      display: block;
+      font-size: clamp(0.85rem, 3vw, 0.9rem);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      background-color: var(--card-bg);
+      transition: border-color 0.2s;
+      min-height: 48px;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.1);
+    }
+    
+    input:invalid {
+      border-color: #c62828;
+      background-color: #ffebee;
+    }
+    
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    
+    input::placeholder {
+      color: #999;
+      font-size: 0.9rem;
+    }
+    
+    .info-text {
+      font-size: clamp(0.75rem, 3vw, 0.85rem);
+      color: var(--text-light);
+      margin-bottom: 0.9rem;
+      background-color: #f0f7ff;
+      padding: 0.65rem;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+      
+    button {
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.95rem;
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 0.65rem;
+      min-height: 48px;
+      touch-action: manipulation;
+      transition: all 0.3s ease;
+    }
+
+    button:not(.accent) {
+      background: linear-gradient(135deg, var(--primary), #1E3A8A);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    button:not(.accent)::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    button:not(.accent):hover::after,
+    button:not(.accent):active::after {
+      opacity: 1;
+    }
+
+    button.accent {
+      background-color: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-dark);
+      transition: background-color 0.3s ease;
+    }
+
+    button.accent:hover,
+    button.accent:active {
+      background: linear-gradient(135deg, var(--primary), #1E3A8A);
+      color: white;
+      transition: background-color 0.2s ease;
+    }
+      
+    .deduction-item {
+      margin-bottom: 1.2rem;
+    }
+    
+    .deduction-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    
+    .deduction-checkbox input {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+    
+    .deduction-checkbox label {
+      margin-bottom: 0;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+    }
+    
+    details {
+      margin-bottom: 1.2rem;
+    }
+    
+    summary {
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 0.6rem 0;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    
+    summary::marker {
       display: none;
     }
-  }
-  
-  /* Accessibility improvements */
-  a:focus, button:focus, input:focus, select:focus {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-  
-  /* Reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
+    
+    summary::after {
+      content: "›";
+      display: inline-block;
+      font-size: 1.3rem;
+      transform: rotate(90deg);
+      transition: transform 0.2s;
     }
-  }
-  
-  /* Performance optimizations */
-  .page-heading, .left, .right, .result-card, .forecast-summary-card {
-    will-change: transform, opacity;
-  }
-  
-  /* Font loading optimization */
-  body {
-    font-display: swap;
-  }
-  </style>
-  
+    
+    details[open] summary::after {
+      transform: rotate(270deg);
+    }
+    
+    .tax-footer {
+      text-align: center;
+      padding: 1.5rem 0.8rem;
+      font-size: clamp(0.8rem, 3vw, 0.85rem);
+      color: var(--text-light);
+      background-color: white;
+      border-top: 1px solid var(--border);
+      padding-bottom: calc(var(--safe-area-bottom) + 0.8rem);
+      contain: layout paint style;
+    }
+    
+    .tax-footer p {
+      max-width: 800px;
+      margin: 0 auto 0.8rem;
+    }
+    
+    .tax-footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .tax-footer a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Results section */
+    #result {
+      margin-top: 1.2rem;
+    }
+    
+    .result-card {
+      background-color: white;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border-left: 3px solid var(--primary);
+    }
+    
+    .result-card h3 {
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+      border-bottom: none;
+      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      color: var(--text-dark);
+    }
+    
+    .compact-breakdown {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .breakdown-column {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    
+    .net-payable-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.20rem;
+      margin-top: 0.5rem;
+      background-color: #f0f7ff;
+      color: #000;
+      border: 1px solid #37425b5d;
+    }
+    
+    .net-payable-row.refund-due {
+      background-color: #f0fff4;
+      color: #000;
+      border: 1px solid var(--success);
+    }
+    
+    .recommended {
+      background-color: #f0fff4;
+      border-left-color: var(--success);
+    }
+    
+    .chart-container {
+      margin-top: 1.2rem;
+      height: 220px;
+      min-height: 220px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    
+    .year-selector {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      overflow: visible;
+    }
+    
+    .year-option {
+      flex: 1 0 auto;
+      min-width: 110px;
+      padding: 0.7rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+    }
+    
+    .year-option:hover {
+      transform: translateY(-2px);
+    }
+    
+    .year-option.active {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    
+    /* Regime Toggle */
+    .regime-toggle {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      padding: 3px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      background: #f0f7ff;
+      overflow: visible;
+    }
+    
+    .regime-btn {
+      flex: 1 0 auto;
+      scroll-snap-align: start;
+      text-align: center;
+      padding: 0.7rem 0;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      box-shadow: none;
+    }
+    
+    .regime-btn:hover {
+      transform: translateY(-1px);
+    }
+    
+    .regime-btn.active {
+      background-color: var(--primary);
+      color: #fff;
+    }
+    
+    .recommendation-banner {
+      background: linear-gradient(135deg, var(--primary), #1E3A8A);
+      color: white;
+      padding: 0.9rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+    }
+    
+    .recommendation-banner .highlight {
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 0.3rem 0.6rem;
+      border-radius: 5px;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+      display: inline-block;
+      margin: 0.4rem 0;
+    }
+    
+    .forecast-summary-card {
+      background-color: white;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-top: 1.2rem;
+      box-shadow: var(--shadow);
+      border-left: 3px solid var(--primary);
+    }
+    
+    .forecast-summary-card h3 {
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      color: var(--text-dark);
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+    }
+    
+    .summary-row.highlight {
+      font-weight: 700;
+      font-size: clamp(1.05rem, 3.5vw, 1.15rem);
+      color: var(--text-dark);
+      border-bottom: none;
+      background-color: #f0fff4;
+      padding: 0.9rem;
+      border-radius: 6px;
+      margin-top: 0.8rem;
+    }
+    
+    .summary-advice {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      background-color: #f8f9fa;
+      border-radius: 6px;
+      border-left: 3px solid var(--warning);
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+      line-height: 1.4;
+    }
+    
+    .error {
+      background-color: #ffebee;
+      color: #c62828;
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.2rem;
+      border-left: 3px solid #c62828;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+    }
+    
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: var(--dynamic-island-height) env(safe-area-inset-right) 
+                0 env(safe-area-inset-left);
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: var(--shadow);
+      margin: auto;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    
+    .modal-actions button {
+      flex: 1;
+      margin: 0;
+    }
+    
+    /* Mobile-specific optimizations */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 0.6rem;
+      }
+      
+      .left, .right {
+        padding: 1rem;
+      }
+      
+      .page-heading {
+        padding: 0.7rem 0.6rem 0.8rem;
+        padding-top: calc(var(--dynamic-island-height) + 0.8rem);
+        --header-padding-top: calc(var(--dynamic-island-height) + 0.8rem);
+      }
+      
+      .chart-container {
+        height: 200px;
+      }
+      
+      .year-option {
+        min-width: 100px;
+        padding: 0.6rem;
+        min-height: 42px;
+      }
+      
+      .regime-btn {
+        min-width: 80px;
+        padding: 0.6rem;
+        min-height: 42px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .year-selector {
+        gap: 0.4rem;
+      }
+      
+      .regime-toggle {
+        gap: 0.25rem;
+      }
+      
+      .page-heading h1 {
+        font-size: 1.25rem;
+      }
+      
+      input, select {
+        min-height: 46px;
+        padding: 0.8rem;
+      }
+      
+      button {
+        min-height: 46px;
+        padding: 0.85rem;
+      }
+      
+      .tax-footer {
+        padding: 1.2rem 0.6rem;
+        padding-bottom: calc(var(--safe-area-bottom) + 0.8rem);
+      }
+      
+      .result-card,
+      .forecast-summary-card {
+        padding: 1rem;
+      }
+      
+      .breakdown-row {
+        font-size: 0.75rem;
+        padding: 0.3rem 0;
+      }
+      
+      .net-payable-row {
+        font-size: 1rem;
+        padding: 0.7rem;
+      }
+    }
+    
+    /* Accessibility improvements */
+    a:focus, button:focus, input:focus, select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    
+    /* Print styles */
+    @media print {
+      .page-heading, .left, button, .regime-toggle, .year-selector {
+        display: none;
+      }
+      
+      .right {
+        width: 100%;
+        box-shadow: none;
+        padding: 0;
+        display: block !important;
+      }
+      
+      .dynamic-island {
+        display: none;
+      }
+    }
 
+
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js"></script>
 </head>
 <body>
   <header class="page-heading">
@@ -767,76 +740,89 @@ body {
     <div class="content">
       <!-- LEFT PANEL -->
       <div class="left">
-        <!-- Year & Regime -->
-        <h3>Financial Year & Regime</h3>
-        <div class="year-selector">
-          <div class="year-option active" data-year="2025-26">FY 2025‑26</div>
-          <div class="year-option" data-year="2024-25">FY 2024‑25</div>
-        </div>
-        <div class="regime-toggle">
-          <div class="regime-btn active" data-regime="both">Both</div>
-          <div class="regime-btn" data-regime="old">Old</div>
-          <div class="regime-btn" data-regime="new">New</div>
-        </div>
+  
+        <form id="taxForm" >
+          <!-- Year & Regime -->
+          <h3>Financial Year & Regime</h3>
+          <div class="year-selector">
+            <div class="year-option active" data-year="2025-26">FY 2025‑26</div>
+            <div class="year-option" data-year="2024-25">FY 2024‑25</div>
+          </div>
+          <div class="regime-toggle">
+            <div class="regime-btn active" data-regime="both">Both</div>
+            <div class="regime-btn" data-regime="old">Old</div>
+            <div class="regime-btn" data-regime="new">New</div>
+          </div>
 
-        <!-- 1. Income Details -->
-        <h3>Income Details</h3>
-        <p class="info-text">Enter your age and total annual salary. Other income items in "More Income Details."</p>
-        <label>Your Age</label>
-        <input type="number" id="age" placeholder="" min="18" max="100" />
-        <label>Salary</label>
-        <input type="number" id="salary" placeholder="" />
+          <!-- 1. Income Details -->
+          <h3>Income Details</h3>
+          <p class="info-text">Enter Age & Total Annual Salary, other incomes in ‘More Income Details.’</p>
+          <label for="age">Your Age</label>
+          <input type="number" id="age" min="18" max="100" />
 
-        <details>
-          <summary>More Income Details</summary>
-          <label>House Property</label><input type="number" id="house_property" placeholder="" />
-          <label>Capital Gains</label><input type="number" id="capital_gains" placeholder="" />
-          <label>Business Income</label><input type="number" id="business" placeholder="" />
-          <label>Other Income</label><input type="number" id="other_sources" placeholder="" />
-        </details>
+          <label for="salary">Salary</label>
+          <input type="number" id="salary" placeholder="" />
 
-        <!-- 2. Exemptions -->
-        <h3>Exemptions (Old Regime)</h3>
-        <p class="info-text">Leave blank if using New Regime.</p>
-        <details>
-          <summary>Exemptions Details</summary>
-          <label>HRA</label><input type="number" id="hra" placeholder="" />
-          <label>LTA</label><input type="number" id="lta" placeholder="" />
-          <label>Other Salary Exemptions</label><input type="number" id="other_exemptions" placeholder="" />
-        </details>
+          <details>
+            <summary>More Income Details</summary>
+            <label for="house_property">House Property</label><input type="number" id="house_property" placeholder="" />
+            <label for="capital_gains">Capital Gains</label><input type="number" id="capital_gains" placeholder="" />
+            <label for="business">Business Income</label><input type="number" id="business" placeholder="" />
+            <label for="other_sources">Other Income</label><input type="number" id="other_sources" placeholder="" />
+          </details>
 
-        <!-- 3. Deductions -->
-        <h3>Deductions</h3>
-        <p class="info-text">Select &amp; fill applicable deductions.</p>
-        <div class="deduction-item">
-          <label class="deduction-checkbox">
-            <input type="checkbox" id="standard_deduction" checked />
-            <span>Standard Deduction</span>
-          </label>
-        </div>
-        <label>80C (Investments)</label><input type="number" id="section_80C" placeholder="" />
-        <label>80D (Mediclaim)</label><input type="number" id="section_80D" placeholder="" />
-        <label>24b (Home Loan)</label><input type="number" id="section_24b" placeholder="" />
-        <details>
-          <summary>More Deductions</summary>
-          <label>80E (Education Loan)</label><input type="number" id="section_80E" placeholder="" />
-          <label>80CCD (1B)</label><input type="number" id="section_80CCD_1B" placeholder="" />
-          <label>80CCD (2)</label><input type="number" id="section_80CCD_2" placeholder="" />
-          <label>80EEA (Affordable Housing)</label><input type="number" id="section_80eea" placeholder="" />
-          <label>80TTA/TTB (Savings Interest)</label><input type="number" id="savings_interest" placeholder="" />
-          <label>80G (Donations)</label><input type="number" id="section_80G" placeholder="" />
-        </details>
+          <!-- 2. Exemptions -->
+          <h3>Exemptions (Old Regime)</h3>
+          <p class="info-text">Leave blank if using New Regime.</p>
+          <details>
+            <summary>Exemptions Details</summary>
+            <label for="hra">HRA</label><input type="number" id="hra" placeholder="" />
+            <label for="lta">LTA</label><input type="number" id="lta" placeholder="" />
+            <label for="other_exemptions">Other Salary Exemptions</label><input type="number" id="other_exemptions" placeholder="" />
+          </details>
 
-        <!-- Action Buttons -->
-        <button id="calculateBtn">Calculate Tax</button>
-        <button id="forecastBtn" class="accent">Forecast Tax</button>
-        <button class="accent" onclick="window.location.reload()">Reset</button>
+          <!-- 3. Deductions -->
+          <h3>Deductions</h3>
+          <p class="info-text">Select &amp; fill applicable deductions.</p>
+          <div class="deduction-item">
+            <label class="deduction-checkbox">
+              <input type="checkbox" id="standard_deduction" checked />
+              <span>Standard Deduction</span>
+            </label>
+          </div>
+          <label for="section_80C">80C (Investments)</label><input type="number" id="section_80C" placeholder="" />
+          <label for="section_80D">80D (Mediclaim)</label><input type="number" id="section_80D" placeholder="" />
+          <label for="section_24b">24b (Home Loan)</label><input type="number" id="section_24b" placeholder="" />
+          <details>
+            <summary>More Deductions</summary>
+            <label for="section_80E">80E (Education Loan)</label><input type="number" id="section_80E" placeholder="" />
+            <label for="section_80CCD_1B">80CCD (1B)</label><input type="number" id="section_80CCD_1B" placeholder="" />
+            <label for="section_80CCD_2">80CCD (2)</label><input type="number" id="section_80CCD_2" placeholder="" />
+            <label for="section_80eea">80EEA (Affordable Housing)</label><input type="number" id="section_80eea" placeholder="" />
+            <label for="savings_interest">80TTA/TTB (Savings Interest)</label><input type="number" id="savings_interest" placeholder="" />
+            <label for="section_80G">80G (Donations)</label><input type="number" id="section_80G" placeholder="" />
+          </details>
+
+          <h3>TDS & Advance Tax</h3>
+          <p class="info-text">Enter total TDS and advance tax paid</p>
+          <details>
+            <summary>TDS Details</summary>
+            <label for="tds_paid">Tax Deducted at Source (TDS) Paid</label>
+            <input type="number" id="tds_paid" placeholder="" min="0" />
+            <label for="advance_tax_paid">Advance Tax Paid (Optional)</label>
+            <input type="number" id="advance_tax_paid" placeholder="" min="0" />
+          </details>
+
+          <!-- Action Buttons -->
+          <button type="button" id="calculateBtn">Calculate Tax</button>
+          <button type="button" id="forecastBtn" class="accent">Forecast Tax</button>
+          <button type="button" class="accent" onclick="window.location.reload()">Reset</button>
+        </form>
       </div>
 
       <!-- RIGHT PANEL -->
       <div class="right" id="resultsContainer">
         <h2>Tax Calculation Results</h2>
-        <!-- Total Tax Display -->
         <div id="result"></div>
         <div class="chart-container"><canvas id="compareChart"></canvas></div>
         <div class="chart-container"><canvas id="forecastChart"></canvas></div>
@@ -846,54 +832,83 @@ body {
   </div>
 
   <!-- FORECAST MODAL -->
-  <div id="forecastModal" class="modal">
+  <div id="forecastModal" class="modal" role="dialog" aria-labelledby="forecastTitle" aria-modal="true">
     <div class="modal-content">
-      <h3>Forecast Settings</h3>
+      <h3 id="forecastTitle">Forecast Settings</h3>
 
-      <label>Income Growth Rate (%)</label>
-      <input type="number" id="forecast_income_cagr" placeholder="e.g. 9.4" value="9.4" />
-      <label>Deduction Growth Rate (%)</label>
-      <input type="number" id="forecast_deduction_cagr" placeholder="e.g. 5" value="5" />
-      <label>Inflation Rate (%)</label>
-      <input type="number" id="forecast_inflation" placeholder="e.g. 4" value="4" />
-      <label>Forecast Years</label>
-      <input type="number" id="forecast_years" min="1" max="15" value="5" />
-      <button id="startForecastBtn">Start Forecast</button>
-      <button id="cancelForecastBtn" class="accent">Cancel</button>
+      <label for="expected_income" id="expected-income-label">Expected Annual Income</label>
+      <input
+        type="number"
+        id="expected_income"
+        name="forecast_expected_income"
+        step="any"
+        inputmode="decimal"
+      />
+
+      <label for="forecast_deduction_cagr">Deductions Increase Rate (%)</label>
+      <input
+        type="number"
+        id="forecast_deduction_cagr"
+        name="forecast_deduction_cagr"
+        value="5"
+        min="0"
+        max="100"
+        step="any"
+        inputmode="decimal"
+      />
+
+      <label for="forecast_inflation">Inflation Rate (%)</label>
+      <input
+        type="number"
+        id="forecast_inflation"
+        name="forecast_inflation"
+        value="3.7"
+        min="0"
+        max="100"
+        step="any"
+        inputmode="decimal"
+      />
+
+      <label for="forecast_years">Forecast Years</label>
+      <input
+        type="number"
+        id="forecast_years"
+        name="forecast_years"
+        min="1"
+        max="15"
+        value="5"
+      />
+
+      <div class="modal-actions">
+        <button type="button" id="startForecastBtn">Start Forecast</button>
+        <button type="button" id="cancelForecastBtn" class="accent">Cancel</button>
+      </div>
     </div>
   </div>
 
   <footer class="tax-footer">
-
-    <p>FY 2025-26: For returns filed between April 1, 2026 and December 31, 2026 <br> FY 2024-25: For returns filed between April 1, 2025 and December 31, 2025 <br> For educational and planning purposes only. <br> This is not professional tax advice; please consult a qualified tax advisor for filing or planning.</p>
+    <p>FY 2025-26: For returns filed between April 1, 2026 and December 31, 2026<br>
+       FY 2024-25: For returns filed between April 1, 2025 and December 31, 2025<br>
+       For educational and planning purposes only. This is not professional tax advice; please consult a qualified tax advisor for filing or planning.</p>
     <p>📧 <a href="mailto:saptadeep.career@gmail.com">saptadeep.career@gmail.com</a></p>
     <p>&copy; 2025 Saptadeep Dey. All rights reserved.</p>
   </footer>
 
-
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="/static/script.js" defer></script>
-  <script>
-  // Disable right-click
-  window.addEventListener('contextmenu', e => e.preventDefault());
-
-  // Disable F12 and common DevTools shortcuts
+  <!-- AFTER (corrected) -->
+<script>
   window.addEventListener('keydown', function(e) {
     if (
       e.key === "F12" ||
-      (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+      (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) ||  // Removed extra parenthesis
       (e.ctrlKey && e.key.toUpperCase() === 'U')
     ) {
       e.preventDefault();
-      return false;
     }
   });
-  </script>
-
+</script>
 
 </body>
 </html>
-
-
-
 
