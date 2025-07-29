@@ -13,8 +13,8 @@
     gtag('config', 'G-GQ9BL3GS41');
   </script>
   <link rel="canonical" href="https://saptax.tech/" />
-  <meta name="description" content="SapTax is India's smart income tax calculator—compare old vs new regime, get slab-wise breakdown, and forecast future taxes.">
-  <meta name="keywords" content="Income Tax Calculator India, Tax Forecast, Tax Regime Comparison, Old vs New Regime">
+  <meta name="description" content="SapTax – Free Indian income tax calculator with TDS, old vs new regime comparison, slab‑wise breakdown & future tax forecasts.">
+  <meta name="keywords" content="Indian Tax Calculator, TDS Calculator India, Income Tax Planner, Tax Forecast, Old vs New Regime Calculator">
   <meta name="author" content="Saptadeep Dey">
   <!-- Open Graph & Twitter Meta Tags -->
   <meta property="og:title" content="SapTax – Smart Tax Calculator & Forecast">
@@ -26,6 +26,22 @@
   <meta name="twitter:title" content="SapTax – Smart Tax Calculator & Forecast">
   <meta name="twitter:image" content="https://saptax.tech/static/preview.png">
   <meta name="twitter:site" content="@iamsaptadeep">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://saptax.tech/",
+    "name": "SapTax",
+    "description": "Free Indian income tax calculator with TDS, regime comparison & forecasts.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://saptax.tech/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
   <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <style>
@@ -725,6 +741,49 @@
       }
     }
 
+      /* Help section styles */
+    .help-section {
+      margin: 0.2rem 0 1rem;
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+
+    .help-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      background-color: rgba(0, 136, 255, 0.08);
+    }
+
+    .help-link:hover {
+      background-color: rgba(0, 136, 255, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .help-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 480px) {
+      .help-link {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.82rem;
+      }
+      
+      .help-link svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
 
   </style>
 
@@ -754,6 +813,7 @@
             <div class="regime-btn" data-regime="new">New</div>
           </div>
 
+          
           <!-- 1. Income Details -->
           <h3>Income Details</h3>
           <p class="info-text">Enter Age & Total Annual Salary, other incomes in ‘More Income Details.’</p>
@@ -773,7 +833,6 @@
 
           <!-- 2. Exemptions -->
           <h3>Exemptions (Old Regime)</h3>
-          <p class="info-text">Leave blank if using New Regime.</p>
           <details>
             <summary>Exemptions Details</summary>
             <label for="hra">HRA</label><input type="number" id="hra" placeholder="" />
@@ -813,6 +872,15 @@
             <input type="number" id="advance_tax_paid" placeholder="" min="0" />
           </details>
 
+           <!-- Add this code right before the Calculate Tax button -->
+          <div class="help-section">
+            <a href="/help" class="help-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/>
+              </svg>
+              How to Use SapTax
+            </a>
+          </div>
           <!-- Action Buttons -->
           <button type="button" id="calculateBtn">Calculate Tax</button>
           <button type="button" id="forecastBtn" class="accent">Forecast Tax</button>
@@ -841,6 +909,7 @@
         type="number"
         id="expected_income"
         name="forecast_expected_income"
+        min="0"
         step="any"
         inputmode="decimal"
       />
@@ -863,7 +932,7 @@
         id="forecast_inflation"
         name="forecast_inflation"
         value="3.7"
-        min="0"
+        min="-20"
         max="100"
         step="any"
         inputmode="decimal"
@@ -909,6 +978,12 @@
   });
 </script>
 
+
 </body>
 </html>
+
+
+
+
+
 

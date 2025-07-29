@@ -270,10 +270,10 @@ def check_slab_jump(regime, taxable_income, financial_year='2024-25'):
             return f"⚠️ Close to {'higher' if diff > 0 else 'lower'} tax slab: ₹{threshold:,}"
     return ""
 
+@app.route('/help')
+def help():
+    return render_template('help.html')
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-
 

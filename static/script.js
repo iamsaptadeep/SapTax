@@ -224,16 +224,23 @@ document.addEventListener('DOMContentLoaded', () => {
       renderResults(data, regimeToggle);
       updateCompareChart(data, regimeToggle);
       if (isForecast) {
-        const baseIncome     = Object.values(income).reduce((a,b)=>a+b,0);
-        const expectedIncome = getValue('expected_income') || baseIncome;
-        const years          = getValue('forecast_years') || 5;
+        const baseIncome = Object.values(income).reduce((a, b) => a + b, 0);
+        
+        // Handle expected income
+        let expectedIncome = getValue('expected_income');
+        if (expectedIncome <= 0) expectedIncome = baseIncome;
+        
+        // Handle forecast years
+        let years = getValue('forecast_years');
+        if (years <= 0) years = 5;
+        
         const params = {
           financial_year,
           base_income:     baseIncome,
           expected_income: expectedIncome,
           years,
-          deduction_cagr:  getValue('forecast_deduction_cagr') || 5,
-          inflation:       getValue('forecast_inflation') || 4,
+          deduction_cagr:  getValue('forecast_deduction_cagr') || 0,
+          inflation:       getValue('forecast_inflation') || 0,
           age,
           deductions,
           exemptions,
@@ -497,3 +504,6 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>`;
   }
 });
+
+
+
