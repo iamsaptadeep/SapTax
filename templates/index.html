@@ -1,49 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SapTax – Smart Tax Calculator</title>
-  <!-- Google tag (gtag.js) -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>SapTax — Smart Income Tax Calculator (TDS & Forecast)</title>
+
+  <!-- Primary meta tags -->
+  <meta name="description" content="SapTax: Smart Indian tax calculator for FY 2024–25 & 2025–26. Reconcile TDS, compare regimes visually, and forecast 15 years — free, no ads.">
+  <meta name="author" content="Saptadeep Dey" />
+  <meta name="keywords" content="income tax calculator India, TDS calculator India, tax calculator salaried, old vs new regime calculator, ITR filing help" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saptax.tech/" />
+
+  <!-- Favicon (use Flask url_for) -->    
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Favicons for platforms (optional static files if you keep them) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/fav/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/fav/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/fav/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b5cff">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:site_name" content="SapTax" />
+  <meta property="og:title" content="SapTax — Smart Tax Calculator & Forecast" />
+  <meta property="og:description" content="Calculate your income tax under both regimes and forecast future tax. TDS, slab-wise breakdown & no signup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saptax.tech/" />
+  <meta property="og:image" content="https://saptax.tech/static/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@iamsaptadeep" />
+  <meta name="twitter:title" content="SapTax — Smart Tax Calculator & Forecast" />
+  <meta name="twitter:description" content="Instant slab-wise tax with TDS & advance tax handling. Compare old vs new regimes and get a 3-year forecast." />
+  <meta name="twitter:image" content="https://saptax.tech/static/preview.png" />
+
+  <!-- Preconnects (fonts & CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Preload critical CSS, and non-blocking load pattern for main CSS -->
+  <link rel="preload" href="/static/css/critical.css" as="style">
+  <link rel="stylesheet" href="/static/css/critical.css">
+  <!-- Load main stylesheet non-blocking: adjust path if your CSS is named differently -->
+  
+
+  <!-- Google Analytics / gtag.js -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ9BL3GS41"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}    
-    gtag('js', new Date());    
-    gtag('config', 'G-GQ9BL3GS41');
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GQ9BL3GS41', { 'anonymize_ip': true });
   </script>
-  <link rel="canonical" href="https://saptax.tech/" />
-  <meta name="description" content="SapTax – Free Indian income tax calculator with TDS, old vs new regime comparison, slab‑wise breakdown & future tax forecasts.">
-  <meta name="keywords" content="Indian Tax Calculator, TDS Calculator India, Income Tax Planner, Tax Forecast, Old vs New Regime Calculator">
-  <meta name="author" content="Saptadeep Dey">
-  <!-- Open Graph & Twitter Meta Tags -->
-  <meta property="og:title" content="SapTax – Smart Tax Calculator & Forecast">
-  <meta property="og:description" content="Calculate your income tax under both regimes and forecast future tax.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://saptax.tech">
-  <meta property="og:image" content="https://saptax.tech/static/preview.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SapTax – Smart Tax Calculator & Forecast">
-  <meta name="twitter:image" content="https://saptax.tech/static/preview.png">
-  <meta name="twitter:site" content="@iamsaptadeep">
 
+  <!-- Structured Data: Organization, WebSite (SearchAction) & SoftwareApplication -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "url": "https://saptax.tech/",
-    "name": "SapTax",
-    "description": "Free Indian income tax calculator with TDS, regime comparison & forecasts.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://saptax.tech/?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://saptax.tech/#org",
+        "name": "SapTax",
+        "url": "https://saptax.tech/",
+        "logo": "https://saptax.tech/static/logo.png",
+        "sameAs": [
+          "https://www.linkedin.com/in/saptadeep/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://saptax.tech/#website",
+        "url": "https://saptax.tech/",
+        "name": "SapTax",
+        "publisher": { "@id": "https://saptax.tech/#org" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://saptax.tech/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SapTax Calculator",
+        "url": "https://saptax.tech/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Free Indian income tax calculator with TDS support, old vs new regime comparison and future tax forecasts."
+      }
+    ]
   }
   </script>
 
-  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- FAQ Schema: make sure each Q/A below is visible on the page exactly as written -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate my income tax in India?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Enter your annual salary, other income, TDS paid and deductions (80C, 80D etc.). SapTax calculates slab-wise tax under old & new regimes and shows final tax payable or refund."}
+      },
+      {
+        "@type": "Question",
+        "name": "Does SapTax support TDS and advance tax?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter TDS and optional advance tax paid. Final tax payable = total liability − TDS − advance tax; the app shows 'Tax to Pay' or 'Refund Expected'."}
+      },
+      {
+        "@type": "Question",
+        "name": "Which regime should I choose: old or new?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Use SapTax's side-by-side comparison — it shows slab calculations, deductions applied and future forecasts to help pick the best regime for your situation."}
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data saved?",
+        "acceptedAnswer": {"@type": "Answer", "text": "SapTax performs calculations in your browser — no signup required and no personal data is stored by default (unless you choose to save reports)."}
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download a PDF of my tax calculation?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Yes — use the 'Download Report' button to export a PDF summary of your calculation including slab-wise details and comparison."}
+      },
+      {
+        "@type": "Question",
+        "name": "Which financial year does SapTax use?",
+        "acceptedAnswer": {"@type": "Answer", "text": "SapTax supports the latest Indian financial year rules (FY 2024–25 / Assessment Year 2025–26) — check the footer for the currently selected FY."}
+      }
+    ]
+  }
+  </script>
+
+  <!-- Breadcrumbs (optional) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saptax.tech/"}
+    ]
+  }
+  </script>
+  <!-- Permissions policy (example); set server-side headers for stronger security like CSP/HSTS -->
+  <meta http-equiv="Permissions-Policy" content="geolocation=()">
+
+  <!-- End head -->
+
+
   <style>
     :root {
       --primary: #0088ff;
