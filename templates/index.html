@@ -4,55 +4,36 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-
   <title>SapTax — Smart Income Tax Calculator (TDS & Forecast)</title>
-
-  <!-- Primary meta tags -->
-  <meta name="description" content="SapTax: Smart Indian tax calculator for FY 2024–25 & 2025–26. Reconcile TDS, compare regimes visually, and forecast 15 years — free, no ads.">
+  <meta name="description" content="SapTax: Smart Indian tax calculator for FY 2024–25, 2025–26 & 2026–27. TDS reconciliation, surcharge marginal relief, regime comparison and 15-year forecast — free, no ads.">
   <meta name="author" content="Saptadeep Dey" />
-  <meta name="keywords" content="income tax calculator India, TDS calculator India, tax calculator salaried, old vs new regime calculator, ITR filing help" />
+  <meta name="keywords" content="income tax calculator India, TDS calculator India, tax calculator salaried, old vs new regime calculator, ITR filing help, FY 2026-27 tax calculator" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://saptax.tech/" />
-
-  <!-- Favicon (use Flask url_for) -->    
   <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-
-  <!-- Favicons for platforms (optional static files if you keep them) -->
   <link rel="apple-touch-icon" sizes="180x180" href="/static/fav/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/fav/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/static/fav/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0b5cff">
-
-  <!-- Open Graph / Twitter -->
   <meta property="og:site_name" content="SapTax" />
   <meta property="og:title" content="SapTax — Smart Tax Calculator & Forecast" />
-  <meta property="og:description" content="Calculate your income tax under both regimes and forecast future tax. TDS, slab-wise breakdown & no signup." />
+  <meta property="og:description" content="Calculate your income tax under both regimes. TDS, surcharge marginal relief, slab-wise breakdown and no signup." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saptax.tech/" />
   <meta property="og:image" content="https://saptax.tech/static/preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@iamsaptadeep" />
   <meta name="twitter:title" content="SapTax — Smart Tax Calculator & Forecast" />
-  <meta name="twitter:description" content="Instant slab-wise tax with TDS & advance tax handling. Compare old vs new regimes and get a 3-year forecast." />
+  <meta name="twitter:description" content="Instant slab-wise tax with TDS, surcharge marginal relief. Compare old vs new regimes and get a 15-year forecast." />
   <meta name="twitter:image" content="https://saptax.tech/static/preview.png" />
-
-  <!-- Preconnects (fonts & CDN) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-
-
-  <!-- Preload critical CSS, and non-blocking load pattern for main CSS -->
   <link rel="preload" href="/static/css/critical.css" as="style">
   <link rel="stylesheet" href="/static/css/critical.css">
-  <!-- Load main stylesheet non-blocking: adjust path if your CSS is named differently -->
-  
-
-  <!-- Google Analytics / gtag.js -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ9BL3GS41"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -60,850 +41,119 @@
     gtag('js', new Date());
     gtag('config', 'G-GQ9BL3GS41', { 'anonymize_ip': true });
   </script>
-
-  <!-- Structured Data: Organization, WebSite (SearchAction) & SoftwareApplication -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://saptax.tech/#org",
-        "name": "SapTax",
-        "url": "https://saptax.tech/",
-        "logo": "https://saptax.tech/static/logo.png",
-        "sameAs": [
-          "https://www.linkedin.com/in/saptadeep/"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://saptax.tech/#website",
-        "url": "https://saptax.tech/",
-        "name": "SapTax",
-        "publisher": { "@id": "https://saptax.tech/#org" },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://saptax.tech/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "SapTax Calculator",
-        "url": "https://saptax.tech/",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "All",
-        "description": "Free Indian income tax calculator with TDS support, old vs new regime comparison and future tax forecasts."
-      }
-    ]
-  }
+  {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://saptax.tech/#org","name":"SapTax","url":"https://saptax.tech/","logo":"https://saptax.tech/static/logo.png","sameAs":["https://www.linkedin.com/in/saptadeep/"]},{"@type":"WebSite","@id":"https://saptax.tech/#website","url":"https://saptax.tech/","name":"SapTax","publisher":{"@id":"https://saptax.tech/#org"}},{"@type":"SoftwareApplication","name":"SapTax Calculator","url":"https://saptax.tech/","applicationCategory":"FinanceApplication","operatingSystem":"All","description":"Free Indian income tax calculator with TDS support, surcharge marginal relief, old vs new regime comparison and tax forecasts for FY 2024-25, 2025-26 and 2026-27."}]}
   </script>
-
-  <!-- FAQ Schema: make sure each Q/A below is visible on the page exactly as written -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I calculate my income tax in India?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Enter your annual salary, other income, TDS paid and deductions (80C, 80D etc.). SapTax calculates slab-wise tax under old & new regimes and shows final tax payable or refund."}
-      },
-      {
-        "@type": "Question",
-        "name": "Does SapTax support TDS and advance tax?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter TDS and optional advance tax paid. Final tax payable = total liability − TDS − advance tax; the app shows 'Tax to Pay' or 'Refund Expected'."}
-      },
-      {
-        "@type": "Question",
-        "name": "Which regime should I choose: old or new?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Use SapTax's side-by-side comparison — it shows slab calculations, deductions applied and future forecasts to help pick the best regime for your situation."}
-      },
-      {
-        "@type": "Question",
-        "name": "Is my data saved?",
-        "acceptedAnswer": {"@type": "Answer", "text": "SapTax performs calculations in your browser — no signup required and no personal data is stored by default (unless you choose to save reports)."}
-      },
-      {
-        "@type": "Question",
-        "name": "Can I download a PDF of my tax calculation?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Yes — use the 'Download Report' button to export a PDF summary of your calculation including slab-wise details and comparison."}
-      },
-      {
-        "@type": "Question",
-        "name": "Which financial year does SapTax use?",
-        "acceptedAnswer": {"@type": "Answer", "text": "SapTax supports the latest Indian financial year rules (FY 2024–25 / Assessment Year 2025–26) — check the footer for the currently selected FY."}
-      }
-    ]
-  }
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my income tax in India?","acceptedAnswer":{"@type":"Answer","text":"Enter your annual salary, other income, TDS paid and deductions (80C, 80D etc.). SapTax calculates slab-wise tax under old & new regimes and shows final tax payable or refund."}},{"@type":"Question","name":"Does SapTax support TDS and advance tax?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter TDS and optional advance tax paid. Final tax payable = total liability - TDS - advance tax; the app shows Tax to Pay or Refund Expected."}},{"@type":"Question","name":"Which financial years does SapTax support?","acceptedAnswer":{"@type":"Answer","text":"SapTax supports FY 2024-25, FY 2025-26 (AY 2026-27), and FY 2026-27 (AY 2027-28) with correct slabs, 87A rebate with marginal relief, surcharge marginal relief at 50L/1Cr/2Cr/5Cr thresholds, and Budget 2025/2026 changes."}}]}
   </script>
-
-  <!-- Breadcrumbs (optional) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saptax.tech/"}
-    ]
-  }
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://saptax.tech/"}]}
   </script>
-  <!-- Permissions policy (example); set server-side headers for stronger security like CSP/HSTS -->
   <meta http-equiv="Permissions-Policy" content="geolocation=()">
-
-  <!-- End head -->
-
-
   <style>
     :root {
-      --primary: #0088ff;
-      --primary-dark: #0066cc;
-      --success: #34c759;
-      --background: #F5F7FA;
-      --card-bg: #FFFFFF;
-      --text: #333333;
-      --text-dark: #222222;
-      --text-light: #666666;
-      --border: #E0E0E0;
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      --radius: 10px;
-      --warning: #FF9500;
-      --dynamic-island-height: max(env(safe-area-inset-top), 24px);
-      --safe-area-bottom: max(env(safe-area-inset-bottom), 16px);
-      --header-padding-top: calc(var(--dynamic-island-height) + 0.5rem);
-    }
-    
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--background);
-      overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      min-height: 100dvh;
-    }
-
-    .page-heading {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--primary), #1E3A8A);
-      color: white;
-      padding: var(--header-padding-top) 0.8rem 1rem 0.8rem;
-      text-align: center;
-      margin-bottom: 1rem;
-      border-bottom-left-radius: var(--radius);
-      border-bottom-right-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    
-    .dynamic-island {
-      position: absolute;
-      top: 0.8rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 110px;
-      height: 32px;
-      background-color: black;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 0.7rem;
-      font-weight: 500;
-      z-index: 10;
-    }
-    
-    .page-heading h1 {
-      font-size: clamp(1.25rem, 4vw, 1.6rem);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    
-    .page-heading p {
-      font-size: clamp(0.8rem, 3vw, 0.9rem);
-      max-width: 800px;
-      margin: 0 auto 0.3rem;
-      opacity: 0.9;
-    }
-    
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 0.8rem;
-    }
-    
-    .content {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.2rem;
-      margin-bottom: 1.5rem;
-    }
-    
-    @media (min-width: 768px) {
-      .content {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    
-    .left, .right {
-      background-color: var(--card-bg);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 1.2rem;
-      contain: layout paint style;
-    }
-    
-    h2 {
-      color: var(--text-dark);
-      font-size: clamp(1.15rem, 3.5vw, 1.3rem);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    
-    h3 {
-      color: var(--text-dark);
-      margin: 1.2rem 0 0.8rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-      font-size: clamp(1.05rem, 3vw, 1.15rem);
-      font-weight: 600;
-    }
-    
-    h3:first-child {
-      margin-top: 0;
-    }
-    
-    label {
-      display: block;
-      font-size: clamp(0.85rem, 3vw, 0.9rem);
-      font-weight: 500;
-      margin-bottom: 0.4rem;
-      color: var(--text);
-    }
-    
-    input, select {
-      width: 100%;
-      padding: 0.85rem;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
-      background-color: var(--card-bg);
-      transition: border-color 0.2s;
-      min-height: 48px;
-    }
-    
-    input:focus, select:focus {
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.1);
-    }
-    
-    input:invalid {
-      border-color: #c62828;
-      background-color: #ffebee;
-    }
-    
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-    
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    
-    input::placeholder {
-      color: #999;
-      font-size: 0.9rem;
-    }
-    
-    .info-text {
-      font-size: clamp(0.75rem, 3vw, 0.85rem);
-      color: var(--text-light);
-      margin-bottom: 0.9rem;
-      background-color: #f0f7ff;
-      padding: 0.65rem;
-      border-radius: 6px;
-      line-height: 1.4;
-    }
-      
-    button {
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 0.95rem;
-      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
-      font-weight: 500;
-      cursor: pointer;
-      width: 100%;
-      margin-bottom: 0.65rem;
-      min-height: 48px;
-      touch-action: manipulation;
-      transition: all 0.3s ease;
-    }
-
-    button:not(.accent) {
-      background: linear-gradient(135deg, var(--primary), #1E3A8A);
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    button:not(.accent)::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.15);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      z-index: -1;
-    }
-
-    button:not(.accent):hover::after,
-    button:not(.accent):active::after {
-      opacity: 1;
-    }
-
-    button.accent {
-      background-color: transparent;
-      color: var(--primary-dark);
-      border: 1px solid var(--primary-dark);
-      transition: background-color 0.3s ease;
-    }
-
-    button.accent:hover,
-    button.accent:active {
-      background: linear-gradient(135deg, var(--primary), #1E3A8A);
-      color: white;
-      transition: background-color 0.2s ease;
-    }
-      
-    .deduction-item {
-      margin-bottom: 1.2rem;
-    }
-    
-    .deduction-checkbox {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.6rem;
-    }
-    
-    .deduction-checkbox input {
-      width: 22px;
-      height: 22px;
-      margin: 0;
-      flex-shrink: 0;
-    }
-    
-    .deduction-checkbox label {
-      margin-bottom: 0;
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-    }
-    
-    details {
-      margin-bottom: 1.2rem;
-    }
-    
-    summary {
-      font-weight: 500;
-      color: var(--primary);
-      cursor: pointer;
-      padding: 0.6rem 0;
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    
-    summary::marker {
-      display: none;
-    }
-    
-    summary::after {
-      content: "›";
-      display: inline-block;
-      font-size: 1.3rem;
-      transform: rotate(90deg);
-      transition: transform 0.2s;
-    }
-    
-    details[open] summary::after {
-      transform: rotate(270deg);
-    }
-    
-    .tax-footer {
-      text-align: center;
-      padding: 1.5rem 0.8rem;
-      font-size: clamp(0.8rem, 3vw, 0.85rem);
-      color: var(--text-light);
-      background-color: white;
-      border-top: 1px solid var(--border);
-      padding-bottom: calc(var(--safe-area-bottom) + 0.8rem);
-      contain: layout paint style;
-    }
-    
-    .tax-footer p {
-      max-width: 800px;
-      margin: 0 auto 0.8rem;
-    }
-    
-    .tax-footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-    
-    .tax-footer a:hover {
-      text-decoration: underline;
-    }
-    
-    /* Results section */
-    #result {
-      margin-top: 1.2rem;
-    }
-    
-    .result-card {
-      background-color: white;
-      border-radius: var(--radius);
-      padding: 1.2rem;
-      margin-bottom: 1rem;
-      box-shadow: var(--shadow);
-      border-left: 3px solid var(--primary);
-    }
-    
-    .result-card h3 {
-      margin-top: 0;
-      padding-bottom: 0.4rem;
-      border-bottom: none;
-      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
-      color: var(--text-dark);
-    }
-    
-    .compact-breakdown {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-    
-    .breakdown-column {
-      flex: 1;
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    
-    .breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-light);
-    }
-    
-    .net-payable-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.9rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 1.20rem;
-      margin-top: 0.5rem;
-      background-color: #f0f7ff;
-      color: #000;
-      border: 1px solid #37425b5d;
-    }
-    
-    .net-payable-row.refund-due {
-      background-color: #f0fff4;
-      color: #000;
-      border: 1px solid var(--success);
-    }
-    
-    .recommended {
-      background-color: #f0fff4;
-      border-left-color: var(--success);
-    }
-    
-    .chart-container {
-      margin-top: 1.2rem;
-      height: 220px;
-      min-height: 220px;
-      max-width: 100%;
-      overflow: hidden;
-    }
-    
-    .year-selector {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      background: #fff;
-      overflow: visible;
-    }
-    
-    .year-option {
-      flex: 1 0 auto;
-      min-width: 110px;
-      padding: 0.7rem;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-align: center;
-      cursor: pointer;
-      scroll-snap-align: start;
-      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-    }
-    
-    .year-option:hover {
-      transform: translateY(-2px);
-    }
-    
-    .year-option.active {
-      background-color: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    
-    /* Regime Toggle */
-    .regime-toggle {
-      display: flex;
-      gap: 3px;
-      margin-bottom: 1rem;
-      overflow-x: auto;
-      padding: 3px;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 12px;
-      background: #f0f7ff;
-      overflow: visible;
-    }
-    
-    .regime-btn {
-      flex: 1 0 auto;
-      scroll-snap-align: start;
-      text-align: center;
-      padding: 0.7rem 0;
-      border-radius: 8px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      border: 1px solid transparent;
-      background: transparent;
-      box-shadow: none;
-    }
-    
-    .regime-btn:hover {
-      transform: translateY(-1px);
-    }
-    
-    .regime-btn.active {
-      background-color: var(--primary);
-      color: #fff;
-    }
-    
-    .recommendation-banner {
-      background: linear-gradient(135deg, var(--primary), #1E3A8A);
-      color: white;
-      padding: 0.9rem;
-      border-radius: var(--radius);
-      margin-bottom: 1.2rem;
-      text-align: center;
-      box-shadow: var(--shadow);
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-    }
-    
-    .recommendation-banner .highlight {
-      font-weight: 700;
-      text-transform: uppercase;
-      background-color: rgba(255, 255, 255, 0.2);
-      padding: 0.3rem 0.6rem;
-      border-radius: 5px;
-      font-size: clamp(0.9rem, 3.5vw, 1rem);
-      display: inline-block;
-      margin: 0.4rem 0;
-    }
-    
-    .forecast-summary-card {
-      background-color: white;
-      border-radius: var(--radius);
-      padding: 1.2rem;
-      margin-top: 1.2rem;
-      box-shadow: var(--shadow);
-      border-left: 3px solid var(--primary);
-    }
-    
-    .forecast-summary-card h3 {
-      margin-top: 0;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
-      color: var(--text-dark);
-    }
-    
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-    }
-    
-    .summary-row.highlight {
-      font-weight: 700;
-      font-size: clamp(1.05rem, 3.5vw, 1.15rem);
-      color: var(--text-dark);
-      border-bottom: none;
-      background-color: #f0fff4;
-      padding: 0.9rem;
-      border-radius: 6px;
-      margin-top: 0.8rem;
-    }
-    
-    .summary-advice {
-      margin-top: 1.2rem;
-      padding: 1rem;
-      background-color: #f8f9fa;
-      border-radius: 6px;
-      border-left: 3px solid var(--warning);
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-      line-height: 1.4;
-    }
-    
-    .error {
-      background-color: #ffebee;
-      color: #c62828;
-      padding: 1rem;
-      border-radius: var(--radius);
-      margin-bottom: 1.2rem;
-      border-left: 3px solid #c62828;
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
-    }
-    
-    /* Modal styles */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: var(--dynamic-island-height) env(safe-area-inset-right) 
-                0 env(safe-area-inset-left);
-    }
-    
-    .modal-content {
-      background: white;
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      width: 90%;
-      max-width: 500px;
-      box-shadow: var(--shadow);
-      margin: auto;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    
-    .modal-actions {
-      display: flex;
-      gap: 0.8rem;
-      margin-top: 1.2rem;
-    }
-    
-    .modal-actions button {
-      flex: 1;
-      margin: 0;
-    }
-    
-    /* Mobile-specific optimizations */
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 0.6rem;
-      }
-      
-      .left, .right {
-        padding: 1rem;
-      }
-      
-      .page-heading {
-        padding: 0.7rem 0.6rem 0.8rem;
-        padding-top: calc(var(--dynamic-island-height) + 0.8rem);
-        --header-padding-top: calc(var(--dynamic-island-height) + 0.8rem);
-      }
-      
-      .chart-container {
-        height: 200px;
-      }
-      
-      .year-option {
-        min-width: 100px;
-        padding: 0.6rem;
-        min-height: 42px;
-      }
-      
-      .regime-btn {
-        min-width: 80px;
-        padding: 0.6rem;
-        min-height: 42px;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .year-selector {
-        gap: 0.4rem;
-      }
-      
-      .regime-toggle {
-        gap: 0.25rem;
-      }
-      
-      .page-heading h1 {
-        font-size: 1.25rem;
-      }
-      
-      input, select {
-        min-height: 46px;
-        padding: 0.8rem;
-      }
-      
-      button {
-        min-height: 46px;
-        padding: 0.85rem;
-      }
-      
-      .tax-footer {
-        padding: 1.2rem 0.6rem;
-        padding-bottom: calc(var(--safe-area-bottom) + 0.8rem);
-      }
-      
-      .result-card,
-      .forecast-summary-card {
-        padding: 1rem;
-      }
-      
-      .breakdown-row {
-        font-size: 0.75rem;
-        padding: 0.3rem 0;
-      }
-      
-      .net-payable-row {
-        font-size: 1rem;
-        padding: 0.7rem;
-      }
-    }
-    
-    /* Accessibility improvements */
-    a:focus, button:focus, input:focus, select:focus {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-    
-    /* Print styles */
-    @media print {
-      .page-heading, .left, button, .regime-toggle, .year-selector {
-        display: none;
-      }
-      
-      .right {
-        width: 100%;
-        box-shadow: none;
-        padding: 0;
-        display: block !important;
-      }
-      
-      .dynamic-island {
-        display: none;
-      }
-    }
-
-      /* Help section styles */
-    .help-section {
-      margin: 0.2rem 0 1rem;
-      text-align: center;
-      padding: 0 0.5rem;
-    }
-
-    .help-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: clamp(0.85rem, 3.5vw, 0.95rem);
-      padding: 0.4rem 0.8rem;
-      border-radius: 20px;
-      transition: all 0.3s ease;
-      background-color: rgba(0, 136, 255, 0.08);
-    }
-
-    .help-link:hover {
-      background-color: rgba(0, 136, 255, 0.15);
-      transform: translateY(-1px);
-    }
-
-    .help-link svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    /* Mobile optimization */
-    @media (max-width: 480px) {
-      .help-link {
-        padding: 0.3rem 0.6rem;
-        font-size: 0.82rem;
-      }
-      
-      .help-link svg {
-        width: 14px;
-        height: 14px;
-      }
-    }
-
+      --primary:#0088ff; --primary-dark:#0066cc; --success:#34c759;
+      --background:#F5F7FA; --card-bg:#FFFFFF; --text:#333333;
+      --text-dark:#222222; --text-light:#666666; --border:#E0E0E0;
+      --shadow:0 2px 8px rgba(0,0,0,0.05); --radius:10px; --warning:#FF9500;
+      --dynamic-island-height:max(env(safe-area-inset-top),24px);
+      --safe-area-bottom:max(env(safe-area-inset-bottom),16px);
+      --header-padding-top:calc(var(--dynamic-island-height) + 0.5rem);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{background:var(--background);overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;}
+    .page-heading{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--primary),#1E3A8A);color:white;padding:var(--header-padding-top) 0.8rem 1rem;text-align:center;margin-bottom:1rem;border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius);box-shadow:var(--shadow);}
+    .page-heading h1{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:600;margin-bottom:0.5rem;}
+    .page-heading p{font-size:clamp(0.8rem,3vw,0.9rem);max-width:800px;margin:0 auto 0.3rem;opacity:0.9;}
+    .container{max-width:1200px;margin:0 auto;padding:0 0.8rem;}
+    .content{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-bottom:1.5rem;}
+    @media(min-width:768px){.content{grid-template-columns:1fr 1fr;}}
+    .left,.right{background-color:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;contain:layout paint style;}
+    h2{color:var(--text-dark);font-size:clamp(1.15rem,3.5vw,1.3rem);font-weight:600;margin-bottom:1rem;}
+    h3{color:var(--text-dark);margin:1.2rem 0 0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);font-size:clamp(1.05rem,3vw,1.15rem);font-weight:600;}
+    h3:first-child{margin-top:0;}
+    label{display:block;font-size:clamp(0.85rem,3vw,0.9rem);font-weight:500;margin-bottom:0.4rem;color:var(--text);}
+    input,select{width:100%;padding:0.85rem;margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;font-size:clamp(0.95rem,3.5vw,1.05rem);background-color:var(--card-bg);transition:border-color 0.2s;min-height:48px;}
+    input:focus,select:focus{outline:none;box-shadow:0 0 0 2px rgba(0,136,255,0.1);}
+    input:invalid{border-color:#c62828;background-color:#ffebee;}
+    input[type="number"]{-moz-appearance:textfield;}
+    input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+    input::placeholder{color:#999;font-size:0.9rem;}
+    .info-text{font-size:clamp(0.75rem,3vw,0.85rem);color:var(--text-light);margin-bottom:0.9rem;background-color:#f0f7ff;padding:0.65rem;border-radius:6px;line-height:1.4;}
+    button{color:white;border:none;border-radius:8px;padding:0.95rem;font-size:clamp(0.95rem,3.5vw,1.05rem);font-weight:500;cursor:pointer;width:100%;margin-bottom:0.65rem;min-height:48px;touch-action:manipulation;transition:all 0.3s ease;}
+    button:not(.accent){background:linear-gradient(135deg,var(--primary),#1E3A8A);position:relative;overflow:hidden;z-index:1;}
+    button:not(.accent)::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.15);opacity:0;transition:opacity 0.3s ease;z-index:-1;}
+    button:not(.accent):hover::after,button:not(.accent):active::after{opacity:1;}
+    button.accent{background-color:transparent;color:var(--primary-dark);border:1px solid var(--primary-dark);transition:background-color 0.3s ease;}
+    button.accent:hover,button.accent:active{background:linear-gradient(135deg,var(--primary),#1E3A8A);color:white;}
+    .deduction-item{margin-bottom:1.2rem;}
+    .deduction-checkbox{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem;}
+    .deduction-checkbox input{width:22px;height:22px;margin:0;flex-shrink:0;}
+    .deduction-checkbox label{margin-bottom:0;font-size:clamp(0.85rem,3vw,0.95rem);}
+    details{margin-bottom:1.2rem;}
+    summary{font-weight:500;color:var(--primary);cursor:pointer;padding:0.6rem 0;font-size:clamp(0.85rem,3vw,0.95rem);display:flex;align-items:center;gap:0.4rem;}
+    summary::marker{display:none;}
+    summary::after{content:"›";display:inline-block;font-size:1.3rem;transform:rotate(90deg);transition:transform 0.2s;}
+    details[open] summary::after{transform:rotate(270deg);}
+    .tax-footer{text-align:center;padding:1.5rem 0.8rem;font-size:clamp(0.8rem,3vw,0.85rem);color:var(--text-light);background-color:white;border-top:1px solid var(--border);padding-bottom:calc(var(--safe-area-bottom) + 0.8rem);}
+    .tax-footer p{max-width:800px;margin:0 auto 0.8rem;}
+    .tax-footer a{color:var(--primary);text-decoration:none;}
+    .tax-footer a:hover{text-decoration:underline;}
+    #result{margin-top:1.2rem;}
+    .result-card{background-color:white;border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;box-shadow:var(--shadow);border-left:3px solid var(--primary);}
+    .result-card h3{margin-top:0;padding-bottom:0.4rem;border-bottom:none;font-size:clamp(1.05rem,3.5vw,1.2rem);color:var(--text-dark);}
+    .compact-breakdown{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;}
+    .breakdown-column{flex:1;min-width:200px;display:flex;flex-direction:column;gap:0.5rem;}
+    .breakdown-row{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-light);}
+    .net-payable-row{display:flex;justify-content:space-between;padding:0.9rem;border-radius:8px;font-weight:600;font-size:1.20rem;margin-top:0.5rem;background-color:#f0f7ff;color:#000;border:1px solid #37425b5d;}
+    .net-payable-row.refund-due{background-color:#f0fff4;color:#000;border:1px solid var(--success);}
+    .recommended{background-color:#f0fff4;border-left-color:var(--success);}
+    .chart-container{margin-top:1.2rem;height:220px;min-height:220px;max-width:100%;overflow:hidden;}
+    .year-selector{display:flex;gap:0.5rem;margin-bottom:1rem;overflow:visible;}
+    .year-option{flex:1 0 auto;min-width:95px;padding:0.7rem 0.4rem;background:white;border:1px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;transition:background-color 0.3s,color 0.3s,transform 0.2s;font-size:clamp(0.78rem,3vw,0.9rem);min-height:44px;display:flex;align-items:center;justify-content:center;}
+    .year-option:hover{transform:translateY(-2px);}
+    .year-option.active{background-color:var(--primary);color:#fff;border-color:var(--primary);}
+    .regime-toggle{display:flex;gap:3px;margin-bottom:1rem;padding:3px;border-radius:12px;background:#f0f7ff;overflow:visible;}
+    .regime-btn{flex:1 0 auto;text-align:center;padding:0.7rem 0;border-radius:8px;font-weight:500;cursor:pointer;transition:background-color 0.3s,color 0.3s,transform 0.2s;font-size:clamp(0.85rem,3vw,0.95rem);min-height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;border:1px solid transparent;background:transparent;}
+    .regime-btn:hover{transform:translateY(-1px);}
+    .regime-btn.active{background-color:var(--primary);color:#fff;}
+    .recommendation-banner{background:linear-gradient(135deg,var(--primary),#1E3A8A);color:white;padding:0.9rem;border-radius:var(--radius);margin-bottom:1.2rem;text-align:center;box-shadow:var(--shadow);font-size:clamp(0.85rem,3vw,0.95rem);}
+    .recommendation-banner .highlight{font-weight:700;text-transform:uppercase;background-color:rgba(255,255,255,0.2);padding:0.3rem 0.6rem;border-radius:5px;font-size:clamp(0.9rem,3.5vw,1rem);display:inline-block;margin:0.4rem 0;}
+    .forecast-summary-card{background-color:white;border-radius:var(--radius);padding:1.2rem;margin-top:1.2rem;box-shadow:var(--shadow);border-left:3px solid var(--primary);}
+    .forecast-summary-card h3{margin-top:0;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+    .summary-row{display:flex;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid var(--border);font-size:clamp(0.85rem,3vw,0.95rem);}
+    .summary-row.highlight{font-weight:700;font-size:clamp(1.05rem,3.5vw,1.15rem);color:var(--text-dark);border-bottom:none;background-color:#f0fff4;padding:0.9rem;border-radius:6px;margin-top:0.8rem;}
+    .summary-advice{margin-top:1.2rem;padding:1rem;background-color:#f8f9fa;border-radius:6px;border-left:3px solid var(--warning);font-size:clamp(0.85rem,3vw,0.95rem);line-height:1.4;}
+    .error{background-color:#ffebee;color:#c62828;padding:1rem;border-radius:var(--radius);margin-bottom:1.2rem;border-left:3px solid #c62828;font-size:clamp(0.85rem,3vw,0.95rem);}
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;z-index:1000;padding:var(--dynamic-island-height) env(safe-area-inset-right) 0 env(safe-area-inset-left);}
+    .modal-content{background:white;border-radius:var(--radius);padding:1.5rem;width:90%;max-width:500px;box-shadow:var(--shadow);margin:auto;max-height:90vh;overflow-y:auto;}
+    .modal-actions{display:flex;gap:0.8rem;margin-top:1.2rem;}
+    .modal-actions button{flex:1;margin:0;}
+    @media(max-width:768px){
+      .container{padding:0 0.6rem;}
+      .left,.right{padding:1rem;}
+      .page-heading{padding:0.7rem 0.6rem 0.8rem;padding-top:calc(var(--dynamic-island-height) + 0.8rem);}
+      .chart-container{height:200px;}
+    }
+    @media(max-width:480px){
+      .page-heading h1{font-size:1.25rem;}
+      input,select{min-height:46px;padding:0.8rem;}
+      button{min-height:46px;padding:0.85rem;}
+      .tax-footer{padding:1.2rem 0.6rem;padding-bottom:calc(var(--safe-area-bottom) + 0.8rem);}
+      .result-card,.forecast-summary-card{padding:1rem;}
+      .breakdown-row{font-size:0.75rem;padding:0.3rem 0;}
+      .net-payable-row{font-size:1rem;padding:0.7rem;}
+    }
+    a:focus,button:focus,input:focus,select:focus{outline:2px solid var(--primary);outline-offset:2px;}
+    @media print{.page-heading,.left,button,.regime-toggle,.year-selector{display:none;}.right{width:100%;box-shadow:none;padding:0;display:block !important;}}
+    .help-section{margin:0.2rem 0 1rem;text-align:center;padding:0 0.5rem;}
+    .help-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);text-decoration:none;font-weight:500;font-size:clamp(0.85rem,3.5vw,0.95rem);padding:0.4rem 0.8rem;border-radius:20px;transition:all 0.3s ease;background-color:rgba(0,136,255,0.08);}
+    .help-link:hover{background-color:rgba(0,136,255,0.15);transform:translateY(-1px);}
+    .hint{font-size:0.75rem;color:var(--text-light);display:block;margin-top:-0.6rem;margin-bottom:0.9rem;line-height:1.3;}
   </style>
-
+  <!-- DOMPurify — single load, not deferred -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js"></script>
-  <!-- Async/defer third-party scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
-
 </head>
 <body>
   <header class="page-heading">
@@ -913,14 +163,21 @@
 
   <div class="container">
     <div class="content">
+
       <!-- LEFT PANEL -->
       <div class="left">
-  
-        <form id="taxForm" >
-          <!-- Year & Regime -->
-          <h3>Financial Year & Regime</h3>
+        <form id="taxForm">
+
+          <h3>Financial Year &amp; Regime</h3>
+          <!--
+            All 3 FY options are retained:
+            · FY 2026-27: current/upcoming year (Budget 2026 — no changes from 2025-26)
+            · FY 2025-26: filing returns due Mar 2027; Budget 2025 changes apply
+            · FY 2024-25: belated / revised returns still valid
+          -->
           <div class="year-selector">
-            <div class="year-option active" data-year="2025-26">FY 2025‑26</div>
+            <div class="year-option active" data-year="2026-27">FY 2026‑27</div>
+            <div class="year-option" data-year="2025-26">FY 2025‑26</div>
             <div class="year-option" data-year="2024-25">FY 2024‑25</div>
           </div>
           <div class="regime-toggle">
@@ -929,66 +186,95 @@
             <div class="regime-btn" data-regime="new">New</div>
           </div>
 
-          
-          <!-- 1. Income Details -->
           <h3>Income Details</h3>
-          <p class="info-text">Enter Age & Total Annual Salary, other incomes in ‘More Income Details.’</p>
+          <p class="info-text">Enter total annual income from all sources (₹)</p>
+
           <label for="age">Your Age</label>
-          <input type="number" id="age" min="18" max="100" />
+          <input type="number" id="age" min="18" max="100" placeholder="32" />
 
-          <label for="salary">Salary</label>
-          <input type="number" id="salary" placeholder="" />
+          <label for="salary">Salary / Pension</label>
+          <input type="number" id="salary" placeholder="1500000" />
 
           <details>
-            <summary>More Income Details</summary>
-            <label for="house_property">House Property</label><input type="number" id="house_property" placeholder="" />
-            <label for="capital_gains">Capital Gains</label><input type="number" id="capital_gains" placeholder="" />
-            <label for="business">Business Income</label><input type="number" id="business" placeholder="" />
-            <label for="other_sources">Other Income</label><input type="number" id="other_sources" placeholder="" />
+            <summary>More Income Sources</summary>
+            <label for="house_property">House Property Income (₹)</label>
+            <input type="number" id="house_property" placeholder="Net annual rent; negative if loss on let-out" />
+            <label for="capital_gains">Capital Gains (₹)</label>
+            <input type="number" id="capital_gains" placeholder="Short-term + long-term gains" />
+            <label for="business">Business / Profession Income (₹)</label>
+            <input type="number" id="business" placeholder="" />
+            <label for="other_sources">Other Income (₹)</label>
+            <input type="number" id="other_sources" placeholder="Interest, dividends, winnings, etc." />
           </details>
 
-          <!-- 2. Exemptions -->
-          <h3>Exemptions (Old Regime)</h3>
+          <h3>Exemptions <small style="font-weight:400;font-size:0.8rem;color:var(--text-light)">(Old Regime only)</small></h3>
+          <!-- <p class="info-text">These reduce gross income before tax computation. HRA, LTA and other salary exemptions are <strong>NOT allowed</strong> under the New Regime.</p> -->
           <details>
-            <summary>Exemptions Details</summary>
-            <label for="hra">HRA</label><input type="number" id="hra" placeholder="" />
-            <label for="lta">LTA</label><input type="number" id="lta" placeholder="" />
-            <label for="other_exemptions">Other Salary Exemptions</label><input type="number" id="other_exemptions" placeholder="" />
+            <summary>Exemption Details</summary>
+            <label for="hra">HRA Exemption (₹)</label>
+            <span class="hint">min(actual HRA received, 50%/40% of basic salary, actual rent − 10% of basic)</span>
+            <input type="number" id="hra" placeholder="Enter pre-calculated exemption amount" />
+
+            <label for="lta">Leave Travel Allowance / LTA (₹)</label>
+            <input type="number" id="lta" placeholder="Actual travel expenses reimbursed" />
+
+            <label for="other_exemptions">Other Salary Exemptions (₹)</label>
+            <input type="number" id="other_exemptions" placeholder="Gratuity, VRS, leave encashment (within limits), etc." />
           </details>
 
-          <!-- 3. Deductions -->
           <h3>Deductions</h3>
-          <p class="info-text">Select &amp; fill applicable deductions.</p>
+          <p class="info-text">Old Regime: all deductions apply. New Regime: only Standard Deduction + 80CCD(2) employer NPS.</p>
+
           <div class="deduction-item">
             <label class="deduction-checkbox">
               <input type="checkbox" id="standard_deduction" checked />
-              <span>Standard Deduction</span>
+              <span>Standard Deduction — ₹75,000 (New Regime) / ₹50,000 (Old Regime)</span>
             </label>
           </div>
-          <label for="section_80C">80C (Investments)</label><input type="number" id="section_80C" placeholder="" />
-          <label for="section_80D">80D (Mediclaim)</label><input type="number" id="section_80D" placeholder="" />
-          <label for="section_24b">24b (Home Loan)</label><input type="number" id="section_24b" placeholder="" />
+
+          <label for="section_80C">80C — PPF, ELSS, LIC, EPF, home loan principal, tuition fees (max ₹1,50,000)</label>
+          <input type="number" id="section_80C" placeholder="" />
+
+          <label for="section_80D">80D — Health Insurance Premium (₹)</label>
+          <span class="hint">Self/family: ₹25k (₹50k if you are senior citizen). Additional: ₹25k for parents (₹50k if parents are senior).</span>
+          <input type="number" id="section_80D" placeholder="" />
+
+          <label for="section_24b">24(b) — Home Loan Interest for Self-Occupied Property (max ₹2,00,000)</label>
+          <input type="number" id="section_24b" placeholder="" />
+
           <details>
             <summary>More Deductions</summary>
-            <label for="section_80E">80E (Education Loan)</label><input type="number" id="section_80E" placeholder="" />
-            <label for="section_80CCD_1B">80CCD (1B)</label><input type="number" id="section_80CCD_1B" placeholder="" />
-            <label for="section_80CCD_2">80CCD (2)</label><input type="number" id="section_80CCD_2" placeholder="" />
-            <label for="section_80eea">80EEA (Affordable Housing)</label><input type="number" id="section_80eea" placeholder="" />
-            <label for="savings_interest">80TTA/TTB (Savings Interest)</label><input type="number" id="savings_interest" placeholder="" />
-            <label for="section_80G">80G (Donations)</label><input type="number" id="section_80G" placeholder="" />
+
+            <label for="section_80E">80E — Education Loan Interest (₹, no upper limit)</label>
+            <input type="number" id="section_80E" placeholder="" />
+
+            <label for="section_80CCD_1B">80CCD(1B) — Additional NPS Contribution by Self (max ₹50,000)</label>
+            <input type="number" id="section_80CCD_1B" placeholder="Over and above 80C limit" />
+
+            <label for="section_80CCD_2">80CCD(2) — Employer NPS Contribution (Both Regimes, max 14% of salary)</label>
+            <input type="number" id="section_80CCD_2" placeholder="" />
+
+            <label for="section_80eea">80EEA — Affordable Housing Loan Interest (max ₹1,50,000)</label>
+            <input type="number" id="section_80eea" placeholder="For loans sanctioned up to Mar 2022" />
+
+            <label for="savings_interest">80TTA / 80TTB — Savings Account Interest (₹)</label>
+            <span class="hint">Non-seniors (80TTA): max ₹10,000. Senior citizens (80TTB): max ₹1,00,000 from FY 2025-26 (was ₹50,000 in FY 2024-25).</span>
+            <input type="number" id="savings_interest" placeholder="" />
+
+            <label for="section_80G">80G — Donations to Approved Funds / Institutions (₹)</label>
+            <input type="number" id="section_80G" placeholder="Enter 100% eligible donation amount" />
           </details>
 
-          <h3>TDS & Advance Tax</h3>
-          <p class="info-text">Enter total TDS and advance tax paid</p>
+          <h3>TDS &amp; Advance Tax</h3>
+          <p class="info-text">Net payable = Total Tax Liability − TDS − Advance Tax. A negative result means a refund.</p>
           <details>
-            <summary>TDS Details</summary>
-            <label for="tds_paid">Tax Deducted at Source (TDS) Paid</label>
-            <input type="number" id="tds_paid" placeholder="" min="0" />
-            <label for="advance_tax_paid">Advance Tax Paid (Optional)</label>
+            <summary>TDS / Advance Tax Details</summary>
+            <label for="tds_paid">Tax Deducted at Source — TDS (₹)</label>
+            <input type="number" id="tds_paid" placeholder="From Form 26AS / AIS" min="0" />
+            <label for="advance_tax_paid">Advance Tax Paid (₹)</label>
             <input type="number" id="advance_tax_paid" placeholder="" min="0" />
           </details>
 
-           <!-- Add this code right before the Calculate Tax button -->
           <div class="help-section">
             <a href="/help" class="help-link">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -997,7 +283,7 @@
               How to Use SapTax
             </a>
           </div>
-          <!-- Action Buttons -->
+
           <button type="button" id="calculateBtn">Calculate Tax</button>
           <button type="button" id="forecastBtn" class="accent">Forecast Tax</button>
           <button type="button" class="accent" onclick="window.location.reload()">Reset</button>
@@ -1019,51 +305,14 @@
   <div id="forecastModal" class="modal" role="dialog" aria-labelledby="forecastTitle" aria-modal="true">
     <div class="modal-content">
       <h3 id="forecastTitle">Forecast Settings</h3>
-
-      <label for="expected_income" id="expected-income-label">Expected Annual Income</label>
-      <input
-        type="number"
-        id="expected_income"
-        name="forecast_expected_income"
-        min="0"
-        step="any"
-        inputmode="decimal"
-      />
-
-      <label for="forecast_deduction_cagr">Deductions Increase Rate (%)</label>
-      <input
-        type="number"
-        id="forecast_deduction_cagr"
-        name="forecast_deduction_cagr"
-        value="5"
-        min="0"
-        max="100"
-        step="any"
-        inputmode="decimal"
-      />
-
+      <label for="expected_income">Expected Annual Income at End of Period (₹)</label>
+      <input type="number" id="expected_income" name="forecast_expected_income" min="0" step="any" inputmode="decimal" />
+      <label for="forecast_deduction_cagr">Deductions Annual Growth Rate (%)</label>
+      <input type="number" id="forecast_deduction_cagr" name="forecast_deduction_cagr" value="5" min="0" max="100" step="any" inputmode="decimal" />
       <label for="forecast_inflation">Inflation Rate (%)</label>
-      <input
-        type="number"
-        id="forecast_inflation"
-        name="forecast_inflation"
-        value="3.7"
-        min="-20"
-        max="100"
-        step="any"
-        inputmode="decimal"
-      />
-
-      <label for="forecast_years">Forecast Years</label>
-      <input
-        type="number"
-        id="forecast_years"
-        name="forecast_years"
-        min="1"
-        max="15"
-        value="5"
-      />
-
+      <input type="number" id="forecast_inflation" name="forecast_inflation" value="3.7" min="-20" max="100" step="any" inputmode="decimal" />
+      <label for="forecast_years">Number of Years to Forecast (max 15)</label>
+      <input type="number" id="forecast_years" name="forecast_years" min="1" max="15" value="5" />
       <div class="modal-actions">
         <button type="button" id="startForecastBtn">Start Forecast</button>
         <button type="button" id="cancelForecastBtn" class="accent">Cancel</button>
@@ -1072,34 +321,29 @@
   </div>
 
   <footer class="tax-footer">
-    <p>FY 2025-26: For returns filed between April 1, 2026 and December 31, 2026<br>
-       FY 2024-25: For returns filed between April 1, 2025 and December 31, 2025<br>
-       For educational and planning purposes only. This is not professional tax advice; please consult a qualified tax advisor for filing or planning.</p>
+    <p>
+      <strong>FY 2026-27 (AY 2027-28):</strong> Budget 2026 — no changes to slabs or rebates. Same structure as FY 2025-26.<br>
+      <strong>FY 2025-26 (AY 2026-27):</strong> New regime: 0-4L=0%, 4-8L=5%, 8-12L=10%, 12-16L=15%, 16-20L=20%, 20-24L=25%, &gt;24L=30%.
+      Section 87A rebate ₹60,000 (income ≤ ₹12L, with marginal relief). Senior 80TTB raised to ₹1L.
+      New regime surcharge capped at 25% (old regime: up to 37% for &gt;₹5Cr).<br>
+      <strong>FY 2024-25 (AY 2025-26):</strong> New regime: 0-3L=0%, 3-7L=5%, 7-10L=10%, 10-12L=15%, 12-15L=20%, &gt;15L=30%. Section 87A rebate ₹25,000 (income ≤ ₹7L).<br>
+      Surcharge marginal relief applies at ₹50L / ₹1Cr / ₹2Cr / ₹5Cr thresholds in all years.<br>
+      For educational and planning purposes only. Not professional tax advice — consult a qualified CA or tax advisor for filing.
+    </p>
     <p>📧 <a href="mailto:saptadeep.career@gmail.com">saptadeep.career@gmail.com</a></p>
     <p>&copy; 2025 Saptadeep Dey. All rights reserved.</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="/static/script.js" defer></script>
-  <!-- AFTER (corrected) -->
-<script>
-  window.addEventListener('keydown', function(e) {
-    if (
-      e.key === "F12" ||
-      (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) ||  // Removed extra parenthesis
-      (e.ctrlKey && e.key.toUpperCase() === 'U')
-    ) {
-      e.preventDefault();
-    }
-  });
-</script>
-
-
+  <script>
+    window.addEventListener('keydown', function(e) {
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && e.key.toUpperCase() === 'U')
+      ) { e.preventDefault(); }
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
