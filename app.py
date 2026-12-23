@@ -9,6 +9,11 @@ from tax_engine import (                                    # noqa: F401
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 
+# SapTax AI endpoint (POST /chatbot). Registered here so it works whichever
+# entry point Render uses: `gunicorn app:app` or `gunicorn wsgi:app`.
+from chatbot_routes import chatbot_bp  # noqa: E402
+app.register_blueprint(chatbot_bp)
+
 
 def redirect_www_to_non_www():
     if request.host.startswith("www."):
