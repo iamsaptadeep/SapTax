@@ -414,6 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const fmt = n => '₹' + Math.abs(n).toLocaleString('en-IN');
+  const neg = n => (n > 0 ? '−' : '') + fmt(n);
 
   function t(key, p = {}) {
     let tx = i18n.en[key] || key;
@@ -598,12 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!target) return;
 
     setTimeout(() => {
-      const header   = document.querySelector('header.page-heading');
-      const headerH  = header ? header.getBoundingClientRect().height : 56;
-      const pillH    = window.innerWidth < 769 ? 100 : 0; // clearance for floating pill
-      const top      = target.getBoundingClientRect().top
-                     + window.pageYOffset
-                     - headerH - 10 - pillH;
+      const top      = target.getBoundingClientRect().top + window.pageYOffset - 12;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, 80); // slight delay so DOM has painted
   }
@@ -653,17 +649,45 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ════════════════════════════════════════════════════════════════
      6.  VALIDATE
      ════════════════════════════════════════════════════════════════ */
+  const INCOME_IDS = ['salary','house_property','business','other_sources',
+                      'stcg_111a','ltcg_112a','ltcg_other','capital_gains'];
+  const totalIncome = () => INCOME_IDS.reduce((s, id) => s + getValue(id), 0);
+
+  function formError(msg, fieldId) {
+    const box = document.getElementById('formError');
+    if (!box) { alert(msg); return; }
+    box.textContent = msg;
+    box.hidden = false;
+    const field = fieldId && document.getElementById(fieldId);
+    if (field) {
+      const det = field.closest('details'); if (det) det.open = true;
+      field.setAttribute('aria-invalid', 'true');
+      field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => field.focus({ preventScroll: true }), 350);
+    } else {
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  function clearFormError() {
+    const box = document.getElementById('formError');
+    if (box) { box.hidden = true; box.textContent = ''; }
+    document.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+  }
+  document.getElementById('taxForm').addEventListener('input', clearFormError);
+
   function validate() {
-    const age    = getValue('age');
-    const income = ['salary','house_property','capital_gains','business','other_sources']
-                   .reduce((s, id) => s + getValue(id), 0);
-    if (age < 18 || age > 100) { alert(t('errorAge'));     return false; }
-    if (income <= 0)            { alert(t('errorIncome'));  return false; }
-    for (const [id, nm] of [
-      ['tds_paid','TDS Paid'], ['advance_tax_paid','Advance Tax Paid'],
-      ['section_80C','Section 80C'], ['section_80D','Section 80D']
-    ]) {
-      if (getValue(id) < 0) { alert(t('errorNegative',{field:nm})); return false; }
+    clearFormError();
+    const age = getValue('age');
+    if (!(age >= 18 && age <= 100)) { formError(t('errorAge'), 'age'); return false; }
+    if (totalIncome() <= 0)         { formError(t('errorIncome'), 'salary'); return false; }
+    for (const id of INCOME_IDS.concat(['tds_paid','advance_tax_paid','section_80C','section_80D',
+                                        'section_80D_parents','section_24b','hra','lta'])) {
+      if (id === 'house_property') continue;          // a loss may be negative
+      if (getValue(id) < 0) {
+        const lbl = document.querySelector(`label[for="${id}"]`);
+        formError(t('errorNegative', { field: lbl ? lbl.textContent.split(/[:(]/)[0].trim() : id }), id);
+        return false;
+      }
     }
     return true;
   }
@@ -672,8 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
      7.  OPEN / CLOSE FORECAST MODAL
      ════════════════════════════════════════════════════════════════ */
   function openForecastModal() {
-    const baseIncome = ['salary','house_property','capital_gains','business','other_sources']
-                       .reduce((s, id) => s + getValue(id), 0);
+    const baseIncome = totalIncome();
     const modal = document.getElementById('forecastModal');
     document.getElementById('expected_income').value = baseIncome;
     modal.style.display = 'flex';
@@ -754,8 +777,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Clear results
     const res = document.getElementById('result');
     const fcs = document.getElementById('forecastSummary');
-    if (res) res.innerHTML = '';
+    if (res) res.innerHTML = '<p class="empty-state">Enter your income and tap <strong>Calculate</strong> to compare the old and new regimes.</p>';
     if (fcs) fcs.innerHTML = '';
+    clearFormError();
+    document.querySelectorAll('canvas[data-drawn]').forEach(c => c.removeAttribute('data-drawn'));
     if (compareChart)  { compareChart.destroy();  compareChart  = null; }
     if (forecastChart) { forecastChart.destroy(); forecastChart = null; }
     ['compareChart','forecastChart'].forEach(id => {
@@ -780,7 +805,8 @@ document.addEventListener('DOMContentLoaded', () => {
     chip.textContent = '—'; chip.className = 'gsr-chip';
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => { const a = document.getElementById('age'); if (a) a.focus(); }, 300);
+    if (window.matchMedia('(pointer: fine)').matches)
+      setTimeout(() => { const a = document.getElementById('age'); if (a) a.focus(); }, 300);
   }
 
   /* ════════════════════════════════════════════════════════════════
@@ -863,15 +889,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const regimeToggle   = document.querySelector('.regime-btn.active')?.dataset.regime || 'both';
     const age            = parseInt(getValue('age'), 10);
 
-    const income     = {
-      salary:getValue('salary'), house_property:getValue('house_property'),
-      capital_gains:getValue('capital_gains'), business:getValue('business'),
-      other_sources:getValue('other_sources')
-    };
+    const income = {};
+    INCOME_IDS.forEach(id => { income[id] = getValue(id); });
     const exemptions = { hra:getValue('hra'), lta:getValue('lta'), other:getValue('other_exemptions') };
     const deductions = {
       standard:document.getElementById('standard_deduction').checked,
       section_80C:getValue('section_80C'), section_80D:getValue('section_80D'),
+      section_80D_parents:getValue('section_80D_parents'),
+      parents_senior:document.getElementById('parents_senior').checked,
+      employer_govt:document.getElementById('employer_govt').checked,
       section_80E:getValue('section_80E'), section_24b:getValue('section_24b'),
       section_80eea:getValue('section_80eea'), section_80CCD_1B:getValue('section_80CCD_1B'),
       section_80CCD_2:getValue('section_80CCD_2'), section_80G:getValue('section_80G'),
@@ -949,18 +975,27 @@ document.addEventListener('DOMContentLoaded', () => {
     div.className = `result-card${rec ? ' recommended' : ''}`;
     const lbl = d.net_payable >= 0 ? t('netPayable') : t('refundDue');
     const cls = d.net_payable >= 0 ? 'net-payable' : 'refund-due';
+    const cgRow = d.tax_on_capital_gains > 0
+      ? `<div class="breakdown-row cg"><span>Tax on capital gains</span><span>${fmt(d.tax_on_capital_gains)}</span></div>` : '';
+    const surRow = d.surcharge > 0
+      ? `<div class="breakdown-row"><span>Surcharge</span><span>${fmt(d.surcharge)}</span></div>` : '';
+    const mr = d.marginal_relief_rebate ? ' <small>(marginal relief)</small>' : '';
     div.innerHTML = `
       <h3>${reg.toUpperCase()} REGIME</h3>
       <div class="compact-breakdown">
         <div class="breakdown-column">
           <div class="breakdown-row"><span>Gross Income</span><span>${fmt(d.gross_income)}</span></div>
-          <div class="breakdown-row"><span>Deductions</span><span>${fmt(d.deductions_allowed)}</span></div>
-          <div class="breakdown-row"><span>Taxable Income</span><span>${fmt(d.taxable_income)}</span></div>
+          <div class="breakdown-row"><span>Deductions</span><span>${neg(d.deductions_allowed)}</span></div>
+          <div class="breakdown-row"><span><strong>Taxable Income</strong></span><span><strong>${fmt(d.taxable_income)}</strong></span></div>
         </div>
         <div class="breakdown-column">
-          <div class="breakdown-row"><span>Tax Liability</span><span>${fmt(d.final_tax)}</span></div>
-          <div class="breakdown-row"><span>Rebate (87A)</span><span>${fmt(d.rebate)}</span></div>
-          <div class="breakdown-row"><span>Tax Payments</span><span>${fmt(d.tds_paid + d.advance_tax_paid)}</span></div>
+          <div class="breakdown-row"><span>Tax on income (slabs)</span><span>${fmt(d.tax_on_normal_income)}</span></div>
+          ${cgRow}
+          <div class="breakdown-row"><span>Rebate 87A${mr}</span><span>${neg(d.rebate)}</span></div>
+          ${surRow}
+          <div class="breakdown-row"><span>Cess (4%)</span><span>${fmt(d.cess)}</span></div>
+          <div class="breakdown-row"><span><strong>Total Tax</strong></span><span><strong>${fmt(d.final_tax)}</strong></span></div>
+          <div class="breakdown-row"><span>TDS + Advance tax</span><span>${neg(d.tds_paid + d.advance_tax_paid)}</span></div>
         </div>
       </div>
       <div class="net-payable-row ${cls}">
@@ -975,6 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const labels = [], vals = [], cols = [];
     if (regimeToggle !== 'new') { labels.push('Old Regime'); vals.push(data.old.final_tax); cols.push('#007AFF'); }
     if (regimeToggle !== 'old') { labels.push('New Regime'); vals.push(data.new.final_tax); cols.push('#34C759'); }
+    ctx.canvas.setAttribute('data-drawn', '');
     compareChart = new Chart(ctx, {
       type:'bar',
       data:{ labels, datasets:[{ label:'Tax (₹)', data:vals, backgroundColor:cols, borderRadius:8, borderWidth:0 }] },
@@ -1008,6 +1044,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const realInc = data.map((d,i) => d.income / Math.pow(1 + params.inflation/100, i));
     const ctx = document.getElementById('forecastChart').getContext('2d');
     if (forecastChart) forecastChart.destroy();
+    ctx.canvas.setAttribute('data-drawn', '');
     forecastChart = new Chart(ctx, {
       type:'line',
       data:{ labels, datasets:[

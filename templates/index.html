@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>SapTax — Smart Income Tax Calculator (TDS & Forecast)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  {% if initial_view == 'help' %}<title>How to Use SapTax – User Guide</title>
+  {% elif initial_view == 'ai' %}<title>SapTax AI – Indian Income Tax Assistant</title>
+  {% else %}<title>SapTax — Smart Income Tax Calculator (TDS & Forecast)</title>{% endif %}
   <meta name="description" content="SapTax: Smart Indian tax calculator for FY 2024–25, 2025–26 & 2026–27. TDS reconciliation, surcharge marginal relief, regime comparison and 15-year forecast — free, no ads.">
   <meta name="author" content="Saptadeep Dey" />
   <meta name="keywords" content="income tax calculator India, TDS calculator India, tax calculator salaried, old vs new regime calculator, ITR filing help, FY 2026-27 tax calculator" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://saptax.tech/" />
+  <link rel="canonical" href="https://saptax.tech/{% if initial_view == 'help' %}help{% elif initial_view == 'ai' %}ai{% endif %}" />
   <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/fav/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/static/fav/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/static/fav/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0b5cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
   <meta property="og:site_name" content="SapTax" />
   <meta property="og:title" content="SapTax — Smart Tax Calculator & Forecast" />
   <meta property="og:description" content="Calculate your income tax under both regimes. TDS, surcharge marginal relief, slab-wise breakdown and no signup." />
@@ -32,8 +33,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="preload" href="/static/css/critical.css" as="style">
-  <link rel="stylesheet" href="/static/css/critical.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ9BL3GS41"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -152,148 +151,184 @@
     .help-link:hover{background-color:rgba(0,136,255,0.15);transform:translateY(-1px);}
     .hint{font-size:0.75rem;color:var(--text-light);display:block;margin-top:-0.6rem;margin-bottom:0.9rem;line-height:1.3;}
   </style>
+  <!-- App shell styles: bottom nav, views, mobile layout -->
+  <link rel="stylesheet" href="/static/app.css">
+  <!-- SapTax AI Chatbot -->
+  <link rel="stylesheet" href="/static/chatbot.css">
   <!-- DOMPurify — single load, not deferred -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js"></script>
 </head>
-<body>
+<body data-view="{{ initial_view or 'calc' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="page-heading">
     <h1>SapTax – Smart Tax Calculator</h1>
     <p>Smarter Tax Planning with Income Growth and Inflation Insights</p>
   </header>
 
+  <main id="main">
+
+  <!-- ═════════════════════════ VIEW 1 · CALCULATOR ═════════════════════════ -->
+  <section id="view-calc" class="view" data-view="calc" aria-label="Tax calculator">
   <div class="container">
     <div class="content">
 
       <!-- LEFT PANEL -->
       <div class="left">
-        <form id="taxForm">
+        <form id="taxForm" novalidate>
 
           <h3>Financial Year &amp; Regime</h3>
-          <!--
-            All 3 FY options are retained:
-            · FY 2026-27: current/upcoming year (Budget 2026 — no changes from 2025-26)
-            · FY 2025-26: filing returns due Mar 2027; Budget 2025 changes apply
-            · FY 2024-25: belated / revised returns still valid
-          -->
-          <div class="year-selector">
+          <div class="year-selector" role="group" aria-label="Financial year">
             <div class="year-option active" data-year="2026-27">FY 2026‑27</div>
             <div class="year-option" data-year="2025-26">FY 2025‑26</div>
             <div class="year-option" data-year="2024-25">FY 2024‑25</div>
           </div>
-          <div class="regime-toggle">
+          <div class="regime-toggle" role="group" aria-label="Tax regime">
             <div class="regime-btn active" data-regime="both">Both</div>
             <div class="regime-btn" data-regime="old">Old</div>
             <div class="regime-btn" data-regime="new">New</div>
           </div>
 
           <h3>Income Details</h3>
-          <p class="info-text">Enter total annual income from all sources (₹)</p>
+          <p class="info-text">Enter annual amounts in ₹ for the selected financial year.</p>
 
           <label for="age">Your Age</label>
-          <input type="number" id="age" min="18" max="100" placeholder="32" />
+          <input type="number" id="age" min="18" max="100" placeholder="32" inputmode="numeric" />
 
-          <label for="salary">Salary / Pension</label>
-          <input type="number" id="salary" placeholder="1500000" />
+          <label for="salary">Salary / Pension (gross, per year)</label>
+          <input type="number" id="salary" placeholder="1500000" min="0" />
 
           <details>
             <summary>More Income Sources</summary>
             <label for="house_property">House Property Income (₹)</label>
-            <input type="number" id="house_property" placeholder="Net annual rent; negative if loss on let-out" />
-            <label for="capital_gains">Capital Gains (₹)</label>
-            <input type="number" id="capital_gains" placeholder="Short-term + long-term gains" />
-            <label for="business">Business / Profession Income (₹)</label>
-            <input type="number" id="business" placeholder="" />
+            <span class="hint">Net rent after municipal tax. Enter a negative number for a loss (old regime sets off up to ₹2L; new regime ignores it).</span>
+            <input type="number" id="house_property" placeholder="e.g. 180000 or -50000" />
+
+            <label for="business">Business / Freelance / Profession Income (₹)</label>
+            <span class="hint">Net profit, or 50% of receipts under 44ADA.</span>
+            <input type="number" id="business" min="0" />
+
             <label for="other_sources">Other Income (₹)</label>
-            <input type="number" id="other_sources" placeholder="Interest, dividends, winnings, etc." />
+            <span class="hint">FD &amp; savings interest, dividends. Excludes crypto and lottery (flat 30%).</span>
+            <input type="number" id="other_sources" min="0" />
+
+            <label for="stcg_111a">Equity STCG: shares / equity MF held ≤ 12 months (₹)</label>
+            <span class="hint">Taxed at 20% (Sec 111A).</span>
+            <input type="number" id="stcg_111a" min="0" />
+
+            <label for="ltcg_112a">Equity LTCG: shares / equity MF held &gt; 12 months (₹)</label>
+            <span class="hint">12.5% on gains above ₹1.25 lakh (Sec 112A).</span>
+            <input type="number" id="ltcg_112a" min="0" />
+
+            <label for="ltcg_other">Other LTCG: property, gold, unlisted shares (₹)</label>
+            <span class="hint">12.5% without indexation (Sec 112).</span>
+            <input type="number" id="ltcg_other" min="0" />
+
+            <label for="capital_gains">Other Capital Gains taxed at slab rate (₹)</label>
+            <span class="hint">Debt mutual funds, short-term gains on property/gold.</span>
+            <input type="number" id="capital_gains" min="0" />
           </details>
 
-          <h3>Exemptions <small style="font-weight:400;font-size:0.8rem;color:var(--text-light)">(Old Regime only)</small></h3>
-          <!-- <p class="info-text">These reduce gross income before tax computation. HRA, LTA and other salary exemptions are <strong>NOT allowed</strong> under the New Regime.</p> -->
+          <h3>Exemptions <small class="h3-note">(Old Regime only)</small></h3>
           <details>
             <summary>Exemption Details</summary>
             <label for="hra">HRA Exemption (₹)</label>
-            <span class="hint">min(actual HRA received, 50%/40% of basic salary, actual rent − 10% of basic)</span>
-            <input type="number" id="hra" placeholder="Enter pre-calculated exemption amount" />
+            <span class="hint">Least of: HRA received · rent − 10% of basic · 50% of basic (metro) / 40% (others).</span>
+            <input type="number" id="hra" placeholder="Pre-calculated exemption" min="0" />
 
             <label for="lta">Leave Travel Allowance / LTA (₹)</label>
-            <input type="number" id="lta" placeholder="Actual travel expenses reimbursed" />
+            <input type="number" id="lta" placeholder="Actual travel fare reimbursed" min="0" />
 
             <label for="other_exemptions">Other Salary Exemptions (₹)</label>
-            <input type="number" id="other_exemptions" placeholder="Gratuity, VRS, leave encashment (within limits), etc." />
+            <input type="number" id="other_exemptions" placeholder="Exempt allowances (within limits)" min="0" />
           </details>
 
           <h3>Deductions</h3>
-          <p class="info-text">Old Regime: all deductions apply. New Regime: only Standard Deduction + 80CCD(2) employer NPS.</p>
+          <p class="info-text">Old Regime: all deductions apply. New Regime: only Standard Deduction + 80CCD(2) employer NPS. Limits are applied automatically.</p>
 
           <div class="deduction-item">
             <label class="deduction-checkbox">
               <input type="checkbox" id="standard_deduction" checked />
-              <span>Standard Deduction — ₹75,000 (New Regime) / ₹50,000 (Old Regime)</span>
+              <span>Standard Deduction: ₹75,000 (New) / ₹50,000 (Old), salary/pension only</span>
             </label>
           </div>
 
-          <label for="section_80C">80C — PPF, ELSS, LIC, EPF, home loan principal, tuition fees (max ₹1,50,000)</label>
-          <input type="number" id="section_80C" placeholder="" />
+          <label for="section_80C">80C: PPF, ELSS, LIC, EPF, home-loan principal, tuition (max ₹1,50,000)</label>
+          <input type="number" id="section_80C" min="0" />
 
-          <label for="section_80D">80D — Health Insurance Premium (₹)</label>
-          <span class="hint">Self/family: ₹25k (₹50k if you are senior citizen). Additional: ₹25k for parents (₹50k if parents are senior).</span>
-          <input type="number" id="section_80D" placeholder="" />
+          <label for="section_80D">80D: Health insurance for self &amp; family (₹)</label>
+          <span class="hint">Max ₹25,000 (₹50,000 if you are 60+). Includes ₹5,000 preventive check-up.</span>
+          <input type="number" id="section_80D" min="0" />
 
-          <label for="section_24b">24(b) — Home Loan Interest for Self-Occupied Property (max ₹2,00,000)</label>
-          <input type="number" id="section_24b" placeholder="" />
+          <label for="section_80D_parents">80D: Health insurance for parents (₹)</label>
+          <span class="hint">Max ₹25,000, or ₹50,000 if a parent is 60+.</span>
+          <input type="number" id="section_80D_parents" min="0" />
+          <div class="deduction-item">
+            <label class="deduction-checkbox">
+              <input type="checkbox" id="parents_senior" />
+              <span>My parents are senior citizens (60+)</span>
+            </label>
+          </div>
+
+          <label for="section_24b">24(b): Home-loan interest, self-occupied (max ₹2,00,000)</label>
+          <input type="number" id="section_24b" min="0" />
 
           <details>
             <summary>More Deductions</summary>
 
-            <label for="section_80E">80E — Education Loan Interest (₹, no upper limit)</label>
-            <input type="number" id="section_80E" placeholder="" />
+            <label for="section_80E">80E: Education loan interest (no upper limit)</label>
+            <input type="number" id="section_80E" min="0" />
 
-            <label for="section_80CCD_1B">80CCD(1B) — Additional NPS Contribution by Self (max ₹50,000)</label>
-            <input type="number" id="section_80CCD_1B" placeholder="Over and above 80C limit" />
+            <label for="section_80CCD_1B">80CCD(1B): Own NPS contribution (max ₹50,000)</label>
+            <input type="number" id="section_80CCD_1B" placeholder="Over and above 80C" min="0" />
 
-            <label for="section_80CCD_2">80CCD(2) — Employer NPS Contribution (Both Regimes, max 14% of salary)</label>
-            <input type="number" id="section_80CCD_2" placeholder="" />
+            <label for="section_80CCD_2">80CCD(2): Employer NPS contribution (both regimes)</label>
+            <span class="hint">Max 14% of salary in the new regime; 10% in the old regime (14% for Govt employees).</span>
+            <input type="number" id="section_80CCD_2" min="0" />
+            <div class="deduction-item">
+              <label class="deduction-checkbox">
+                <input type="checkbox" id="employer_govt" />
+                <span>I am a Government employee</span>
+              </label>
+            </div>
 
-            <label for="section_80eea">80EEA — Affordable Housing Loan Interest (max ₹1,50,000)</label>
-            <input type="number" id="section_80eea" placeholder="For loans sanctioned up to Mar 2022" />
+            <label for="section_80eea">80EEA: Affordable-housing loan interest (max ₹1,50,000)</label>
+            <input type="number" id="section_80eea" placeholder="Loans sanctioned Apr 2019 – Mar 2022" min="0" />
 
-            <label for="savings_interest">80TTA / 80TTB — Savings Account Interest (₹)</label>
-            <span class="hint">Non-seniors (80TTA): max ₹10,000. Senior citizens (80TTB): max ₹1,00,000 from FY 2025-26 (was ₹50,000 in FY 2024-25).</span>
-            <input type="number" id="savings_interest" placeholder="" />
+            <label for="savings_interest">80TTA / 80TTB: Interest income (₹)</label>
+            <span class="hint">Below 60 (80TTA, savings a/c only): max ₹10,000. 60+ (80TTB, incl. FD): max ₹50,000. Also include this interest in "Other Income".</span>
+            <input type="number" id="savings_interest" min="0" />
 
-            <label for="section_80G">80G — Donations to Approved Funds / Institutions (₹)</label>
-            <input type="number" id="section_80G" placeholder="Enter 100% eligible donation amount" />
+            <label for="section_80G">80G: Eligible donation amount (₹)</label>
+            <input type="number" id="section_80G" placeholder="After applying 50%/100% eligibility" min="0" />
           </details>
 
           <h3>TDS &amp; Advance Tax</h3>
-          <p class="info-text">Net payable = Total Tax Liability − TDS − Advance Tax. A negative result means a refund.</p>
+          <p class="info-text">Net payable = Total tax − TDS − Advance tax. A negative result means a refund.</p>
           <details>
             <summary>TDS / Advance Tax Details</summary>
-            <label for="tds_paid">Tax Deducted at Source — TDS (₹)</label>
-            <input type="number" id="tds_paid" placeholder="From Form 26AS / AIS" min="0" />
+            <label for="tds_paid">Tax Deducted at Source: TDS (₹)</label>
+            <input type="number" id="tds_paid" placeholder="From Form 16 / Form 26AS / AIS" min="0" />
             <label for="advance_tax_paid">Advance Tax Paid (₹)</label>
-            <input type="number" id="advance_tax_paid" placeholder="" min="0" />
+            <input type="number" id="advance_tax_paid" min="0" />
           </details>
 
-          <div class="help-section">
-            <a href="/help" class="help-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/>
-              </svg>
-              How to Use SapTax
-            </a>
-          </div>
+          <div id="formError" class="error" role="alert" hidden></div>
 
-          <button type="button" id="calculateBtn">Calculate Tax</button>
-          <button type="button" id="forecastBtn" class="accent">Forecast Tax</button>
-          <button type="button" class="accent" onclick="window.location.reload()">Reset</button>
+          <div class="form-actions">
+            <button type="button" id="calculateBtn">Calculate Tax</button>
+            <button type="button" id="forecastBtn" class="accent">Forecast Tax</button>
+            <button type="button" class="accent" onclick="window.location.reload()">Reset</button>
+          </div>
         </form>
       </div>
 
       <!-- RIGHT PANEL -->
       <div class="right" id="resultsContainer">
         <h2>Tax Calculation Results</h2>
-        <div id="result"></div>
+        <div id="result">
+          <p class="empty-state">Enter your income and tap <strong>Calculate</strong> to compare the old and new regimes.</p>
+        </div>
         <div class="chart-container"><canvas id="compareChart"></canvas></div>
         <div class="chart-container"><canvas id="forecastChart"></canvas></div>
         <div id="forecastSummary"></div>
@@ -301,8 +336,39 @@
     </div>
   </div>
 
+  <footer class="tax-footer">
+    <p>
+      <strong>FY 2026-27:</strong> Budget 2026 made no change to slabs or rebates; first year under the Income-tax Act, 2025 ("Tax Year 2026-27").<br>
+      <strong>FY 2025-26 &amp; 2026-27, new regime:</strong> 0–4L 0% · 4–8L 5% · 8–12L 10% · 12–16L 15% · 16–20L 20% · 20–24L 25% · &gt;24L 30%. 87A rebate ₹60,000 (income ≤ ₹12L, with marginal relief).<br>
+      <strong>FY 2024-25, new regime:</strong> 0–3L 0% · 3–7L 5% · 7–10L 10% · 10–12L 15% · 12–15L 20% · &gt;15L 30%. 87A rebate ₹25,000 (income ≤ ₹7L).<br>
+      Capital gains: STCG 111A 20%, LTCG 12.5% (₹1.25L exempt on equity). Surcharge with marginal relief at ₹50L / ₹1Cr / ₹2Cr / ₹5Cr (new regime max 25%; 15% cap on capital gains). 4% cess.<br>
+      For educational and planning purposes only. Not professional tax advice; consult a qualified CA for filing.
+    </p>
+    <p>📧 <a href="mailto:saptadeep.career@gmail.com">saptadeep.career@gmail.com</a></p>
+    <p>&copy; 2026 Saptadeep Dey. All rights reserved.</p>
+  </footer>
+  </section>
+
+  <!-- ═════════════════════════ VIEW 2 · SAPTAX AI ═════════════════════════ -->
+  <section id="view-ai" class="view" data-view="ai" aria-label="SapTax AI assistant">
+    <div id="saptax-ai-mount"></div>
+  </section>
+
+  <!-- ═════════════════════════ VIEW 3 · HOW TO USE ═════════════════════════ -->
+  <section id="view-help" class="view" data-view="help" aria-label="How to use SapTax">
+    <div class="container">
+      {% include '_howto.html' %}
+    </div>
+    <footer class="tax-footer">
+      <p>For educational and planning purposes only. Not professional tax advice.</p>
+      <p>&copy; 2026 Saptadeep Dey. All rights reserved.</p>
+    </footer>
+  </section>
+
+  </main>
+
   <!-- FORECAST MODAL -->
-  <div id="forecastModal" class="modal" role="dialog" aria-labelledby="forecastTitle" aria-modal="true">
+  <div id="forecastModal" class="modal" role="dialog" aria-labelledby="forecastTitle" aria-modal="true" aria-hidden="true">
     <div class="modal-content">
       <h3 id="forecastTitle">Forecast Settings</h3>
       <label for="expected_income">Expected Annual Income at End of Period (₹)</label>
@@ -312,7 +378,7 @@
       <label for="forecast_inflation">Inflation Rate (%)</label>
       <input type="number" id="forecast_inflation" name="forecast_inflation" value="3.7" min="-20" max="100" step="any" inputmode="decimal" />
       <label for="forecast_years">Number of Years to Forecast (max 15)</label>
-      <input type="number" id="forecast_years" name="forecast_years" min="1" max="15" value="5" />
+      <input type="number" id="forecast_years" name="forecast_years" min="1" max="15" value="5" inputmode="numeric" />
       <div class="modal-actions">
         <button type="button" id="startForecastBtn">Start Forecast</button>
         <button type="button" id="cancelForecastBtn" class="accent">Cancel</button>
@@ -320,22 +386,27 @@
     </div>
   </div>
 
-  <footer class="tax-footer">
-    <p>
-      <strong>FY 2026-27 (AY 2027-28):</strong> Budget 2026 — no changes to slabs or rebates. Same structure as FY 2025-26.<br>
-      <strong>FY 2025-26 (AY 2026-27):</strong> New regime: 0-4L=0%, 4-8L=5%, 8-12L=10%, 12-16L=15%, 16-20L=20%, 20-24L=25%, &gt;24L=30%.
-      Section 87A rebate ₹60,000 (income ≤ ₹12L, with marginal relief). Senior 80TTB raised to ₹1L.
-      New regime surcharge capped at 25% (old regime: up to 37% for &gt;₹5Cr).<br>
-      <strong>FY 2024-25 (AY 2025-26):</strong> New regime: 0-3L=0%, 3-7L=5%, 7-10L=10%, 10-12L=15%, 12-15L=20%, &gt;15L=30%. Section 87A rebate ₹25,000 (income ≤ ₹7L).<br>
-      Surcharge marginal relief applies at ₹50L / ₹1Cr / ₹2Cr / ₹5Cr thresholds in all years.<br>
-      For educational and planning purposes only. Not professional tax advice — consult a qualified CA or tax advisor for filing.
-    </p>
-    <p>📧 <a href="mailto:saptadeep.career@gmail.com">saptadeep.career@gmail.com</a></p>
-    <p>&copy; 2025 Saptadeep Dey. All rights reserved.</p>
-  </footer>
+  <!-- ═════════════════════════ BOTTOM NAVIGATION ═════════════════════════ -->
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="/" class="bn-item" data-nav="calc" aria-label="Tax Calculator">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><rect x="7.5" y="6" width="9" height="3.5" rx="1"/><circle cx="8.5" cy="13.5" r="1"/><circle cx="12" cy="13.5" r="1"/><circle cx="15.5" cy="13.5" r="1"/><circle cx="8.5" cy="17.5" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="15.5" cy="17.5" r="1"/></svg>
+      <span>Calculator</span>
+    </a>
+    <a href="/ai" class="bn-item" data-nav="ai" aria-label="SapTax AI">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+      <span>SapTax AI</span>
+    </a>
+    <a href="/help" class="bn-item" data-nav="help" aria-label="How to use this app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.6 2.6c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17.2" r=".6"/></svg>
+      <span>How to use</span>
+    </a>
+  </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
   <script src="/static/script.js" defer></script>
+  <!-- SapTax AI Chatbot -->
+  <script src="/static/chatbot.js" defer></script>
   <script>
     window.addEventListener('keydown', function(e) {
       if (

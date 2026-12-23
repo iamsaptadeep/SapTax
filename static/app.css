@@ -1,0 +1,252 @@
+/* =====================================================================
+   SapTax app shell — bottom navigation, views, phone-first layout
+   Loaded after the inline page styles and before chatbot.css.
+   ===================================================================== */
+
+:root {
+  --nav-h: 58px;
+  --nav-gap: 8px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  /* total vertical room the floating nav occupies */
+  --nav-space: calc(var(--nav-h) + var(--nav-gap) * 2 + var(--safe-b));
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* html+body both set overflow-x:hidden inline, which turns <body> into its own scroll box.
+   `clip` hides sideways overflow without creating a scroll box, so wheel scrolling reaches the page. */
+html, body { overflow-x: clip; }
+img, svg, canvas { max-width: 100%; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 2000;
+  background: #fff; color: var(--primary-dark); padding: 8px 14px; border-radius: 8px;
+}
+.skip-link:focus { left: 8px; }
+
+/* ── Views ──────────────────────────────────────────────────────────── */
+.view { display: none; }
+body[data-view="calc"] #view-calc,
+body[data-view="ai"]   #view-ai,
+body[data-view="help"] #view-help { display: block; }
+
+body[data-view="calc"] .view.is-entering,
+body[data-view="help"] .view.is-entering { animation: view-in 0.22s ease-out; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Room for the floating nav on every view */
+body { padding-bottom: var(--nav-space); }
+
+/* ── Bottom navigation ─────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-gap) + var(--safe-b));
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(440px, calc(100% - 20px - var(--safe-l) - var(--safe-r)));
+  height: var(--nav-h);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 34px rgba(15, 40, 100, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bottom-nav { background: rgba(255, 255, 255, 0.97); }
+}
+
+.bn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  border-radius: 17px;
+  color: #5b6475;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  user-select: none;
+}
+.bn-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.bn-item svg {
+  width: 23px; height: 23px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.bn-item[data-nav="ai"] svg { fill: currentColor; stroke-width: 1; }
+.bn-item:active { transform: scale(0.94); }
+.bn-item.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #1E3A8A);
+  box-shadow: 0 4px 14px rgba(0, 136, 255, 0.35);
+}
+.bn-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Hide nav (and the calculator action bar) while the on-screen keyboard is up */
+body.kb-open .bottom-nav { transform: translate(-50%, 160%); opacity: 0; pointer-events: none; }
+body.kb-open #taxGlassHUD { display: none !important; }
+
+/* ── Header ────────────────────────────────────────────────────────── */
+body[data-view="ai"] .page-heading { display: none; }
+@media (max-width: 768px) {
+  .page-heading { margin-bottom: 0.8rem; }
+  .page-heading p { display: none; }
+  body[data-view="help"] .page-heading h1 { margin-bottom: 0; }
+}
+
+/* ── Calculator: phone fixes ───────────────────────────────────────── */
+/* iOS zooms into inputs below 16px — keep every field at 16px on phones */
+@media (max-width: 768px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+.year-selector { gap: 0.4rem; }
+.year-option { flex: 1 1 0; min-width: 0; white-space: nowrap; padding: 0.7rem 0.2rem; }
+.regime-btn { flex: 1 1 0; min-width: 0; }
+.h3-note { font-weight: 400; font-size: 0.8rem; color: var(--text-light); }
+.left, .right { min-width: 0; }
+.right { scroll-margin-top: 12px; }
+.empty-state { color: var(--text-light); font-size: 0.9rem; text-align: center; padding: 1.2rem 0.5rem; }
+.breakdown-column { min-width: min(200px, 100%); }
+.breakdown-row span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+.breakdown-row span:first-child { padding-right: 8px; }
+.breakdown-row.cg { color: #6d28d9; }
+.form-actions { margin-top: 0.4rem; }
+#formError { margin: 0.6rem 0 1rem; }
+details summary { min-height: 44px; }
+.hint { margin-top: -0.25rem; }
+.chart-container canvas { max-width: 100%; }
+.chart-container:has(canvas:not([data-drawn])) { display: none; }
+
+/* Floating calculator action bar sits above the nav on phones */
+@media (max-width: 768px) {
+  #taxGlassHUD {
+    bottom: calc(var(--nav-h) + var(--nav-gap) + var(--safe-b)) !important;
+    padding-bottom: 0 !important;
+  }
+  #glassPill { margin-bottom: 6px !important; width: min(440px, calc(100% - 20px)) !important; border-radius: 20px !important; }
+  #glassSummary { padding: 9px 14px 0 !important; }
+  .gsr-amt { font-size: 15px !important; }
+  .glass-sep { margin-top: 6px !important; }
+  #glassActions { padding: 6px 8px 8px !important; gap: 6px !important; }
+  .gab { min-height: 40px !important; border-radius: 13px !important; }
+  /* Space below content = action bar + nav */
+  html body.saptax-hud[data-view="calc"]             { padding-bottom: calc(64px + var(--nav-space)); }
+  html body.saptax-hud.has-summary[data-view="calc"] { padding-bottom: calc(112px + var(--nav-space)); }
+  /* The bar already has Calculate / Forecast / Reset — hide the duplicates */
+  .form-actions { display: none; }
+}
+body:not([data-view="calc"]) #taxGlassHUD { display: none !important; }
+html body.saptax-hud:not([data-view="calc"]) { padding-bottom: var(--nav-space); }
+@media (min-width: 769px) {
+  html body.saptax-hud,
+  html body.saptax-hud.has-summary { padding-bottom: var(--nav-space) !important; }
+}
+
+/* Very narrow phones (≤ 360px, e.g. iPhone SE 1st gen, small Androids) */
+@media (max-width: 360px) {
+  .container { padding: 0 0.45rem; }
+  .left, .right { padding: 0.8rem; }
+  .year-option { font-size: 0.74rem; }
+  .bn-item { font-size: 10.5px; }
+  .bn-item svg { width: 21px; height: 21px; }
+}
+
+/* Landscape phones: slimmer nav */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --nav-h: 50px; --nav-gap: 6px; }
+  .bn-item { flex-direction: row; gap: 6px; }
+  .gab { min-height: 36px !important; }
+  .page-heading { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+}
+
+/* Modal above the nav; behaves like a sheet on phones */
+.modal { z-index: 1100 !important; }
+@media (max-width: 768px) {
+  .modal { align-items: flex-end !important; padding: 0 !important; }
+  .modal-content {
+    width: 100% !important; max-width: 100% !important;
+    border-radius: 20px 20px 0 0 !important;
+    max-height: 88dvh !important;
+    padding-bottom: calc(1.2rem + var(--safe-b)) !important;
+  }
+}
+
+/* ── SapTax AI view ────────────────────────────────────────────────── */
+body[data-view="ai"] { overflow: hidden; padding-bottom: 0; }
+#view-ai {
+  position: fixed;
+  left: 0; right: 0;
+  top: var(--vv-top, 0px);
+  height: var(--vv-h, 100dvh);
+  padding: env(safe-area-inset-top, 0px) var(--safe-r) var(--nav-space) var(--safe-l);
+  background: var(--background);
+  z-index: 10;
+}
+@supports not (height: 100dvh) { #view-ai { height: var(--vv-h, 100vh); } }
+body.kb-open #view-ai { padding-bottom: 0; }
+#saptax-ai-mount { height: 100%; display: flex; justify-content: center; }
+@media (min-width: 769px) {
+  #view-ai { padding: 18px 18px var(--nav-space); }
+}
+
+/* ── How to use ────────────────────────────────────────────────────── */
+.howto { max-width: 760px; margin: 0 auto 1.5rem; }
+.howto-hero {
+  background: var(--card-bg); border-radius: 16px; box-shadow: var(--shadow);
+  padding: 1.2rem; margin-bottom: 1rem; text-align: center;
+}
+.howto-hero h2 { margin-bottom: 0.4rem; }
+.howto-hero p { color: var(--text-light); font-size: 0.92rem; margin-bottom: 0.9rem; }
+.howto-cta { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.howto-cta .howto-btn { flex: 1 1 140px; margin: 0; }
+.howto-btn-alt { background: linear-gradient(135deg, #7c3aed, #4f46e5) !important; }
+.howto-steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.howto-card {
+  position: relative;
+  background: var(--card-bg); border-radius: 16px; box-shadow: var(--shadow);
+  padding: 1rem 1rem 1rem 3.4rem; margin-bottom: 0.8rem;
+  font-size: 0.93rem; line-height: 1.55;
+}
+.howto-steps > .howto-card { counter-increment: step; }
+.howto-steps > .howto-card::before {
+  content: counter(step);
+  position: absolute; left: 0.9rem; top: 0.95rem;
+  width: 1.85rem; height: 1.85rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--primary), #1E3A8A); color: #fff;
+  font-weight: 700; font-size: 0.9rem;
+}
+.howto-card h3 { border: none; margin: 0.15rem 0 0.4rem; padding: 0; font-size: 1.05rem; }
+.howto-card p { margin-bottom: 0.45rem; }
+.howto-card ul { padding-left: 1.1rem; margin: 0.2rem 0 0.5rem; }
+.howto-card li { margin-bottom: 0.25rem; }
+.howto-note { background: #f0f7ff; border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.85rem; color: #33415c; }
+.howto-faq { padding-left: 1rem; }
+.howto-faq details { margin-bottom: 0.3rem; border-top: 1px solid var(--border); }
+.howto-faq details p { color: var(--text-light); font-size: 0.88rem; }
+
+/* ── Accessibility / motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .bottom-nav, #taxGlassHUD, #view-ai { display: none !important; }
+  body { padding: 0 !important; }
+}
+
+/* Focus ring only for keyboard users (the page sets a global a:focus outline) */
+.bn-item:focus:not(:focus-visible) { outline: none; }
