@@ -13,7 +13,7 @@
     '⚖️ Old vs New regime?',
     '📊 Slab rates FY 2026-27',
     '🆓 How much income is tax-free?',
-    '💡 How to save tax?',
+    '💡 Tax-saving tips 2026-27',
     '📅 Last date to file ITR',
     '📝 Which ITR form should I file?',
     '🔗 Link PAN with Aadhaar',
@@ -126,7 +126,7 @@
     triggerBtn.setAttribute('aria-label', 'Open SapTax AI Chat');
     triggerBtn.setAttribute('aria-expanded', 'false');
     triggerBtn.innerHTML =
-      '<span class="cb-btn-icon">🤖</span>' +
+      '<span class="cb-btn-icon">✨</span>' +
       '<span class="cb-btn-label">SapTax AI</span>';
 
     // Chat panel
@@ -139,7 +139,7 @@
     panel.innerHTML = `
       <!-- Header -->
       <div class="cb-header">
-        <div class="cb-header-avatar">🤖</div>
+        <div class="cb-header-avatar">✨</div>
         <div class="cb-header-info">
           <div class="cb-header-title">SapTax AI</div>
           <div class="cb-header-subtitle">
@@ -297,7 +297,7 @@
     isOpen = false;
     panel.classList.remove('cb-open');
     triggerBtn.setAttribute('aria-expanded', 'false');
-    triggerBtn.querySelector('.cb-btn-icon').textContent = '🤖';
+    triggerBtn.querySelector('.cb-btn-icon').textContent = '✨';
     triggerBtn.querySelector('.cb-btn-label').textContent = 'SapTax AI';
   }
 
@@ -388,7 +388,7 @@
 
     const avatar = document.createElement('div');
     avatar.className = 'cb-bot-avatar';
-    avatar.textContent = '🤖';
+    avatar.textContent = '✨';
 
     const bubble = document.createElement('div');
     bubble.className = 'cb-bubble';
@@ -407,7 +407,7 @@
 
     const avatar = document.createElement('div');
     avatar.className = 'cb-bot-avatar';
-    avatar.textContent = '🤖';
+    avatar.textContent = '✨';
 
     const dots = document.createElement('div');
     dots.className = 'cb-typing-dots';

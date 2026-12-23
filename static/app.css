@@ -250,3 +250,53 @@ body.kb-open #view-ai { padding-bottom: 0; }
 
 /* Focus ring only for keyboard users (the page sets a global a:focus outline) */
 .bn-item:focus:not(:focus-visible) { outline: none; }
+
+/* ── Action-bar colours. Selectors include #glassActions so they beat the page's
+      global `button:not(.accent)` gradient, which made all three buttons blue ── */
+#glassActions .gab-calc {
+  background: linear-gradient(145deg, #16a34a, #047857);
+  border: 1px solid rgba(22, 163, 74, 0.45);
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+  color: #fff;
+}
+#glassActions .gab-calc:hover { background: linear-gradient(145deg, #15803d, #065f46); }
+#glassActions .gab-forecast {
+  background: linear-gradient(145deg, #7c3aed, #4f46e5);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
+#glassActions .gab-reset {
+  background: #fff;
+  color: #dc2626;
+  border: 1.5px solid rgba(220, 38, 38, 0.45);
+  box-shadow: none;
+}
+#glassActions .gab-reset:active { background: #fef2f2; }
+#glassActions .gab-reset .gab-spinner { border-color: rgba(220,38,38,0.25); border-top-color: #dc2626; }
+/* Desktop "Calculate Tax" button in the form */
+#calculateBtn {
+  background: linear-gradient(135deg, #16a34a, #047857);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+}
+
+/* ✨ SapTax AI icon in the bottom nav */
+.bn-item .bn-emoji {
+  font-size: 21px; line-height: 24px; height: 24px;
+  overflow: visible; max-width: none;
+  filter: saturate(1.1);
+}
+@media (max-width: 360px) { .bn-item .bn-emoji { font-size: 19px; } }
+
+/* Tax-saving tips card (How to use tab) */
+.howto-tips h3 { display: flex; align-items: center; gap: 8px; }
+.howto-tips .tips-date { font-size: .78rem; color: #64748b; margin: -4px 0 10px; }
+.howto-tips ol { padding-left: 1.2rem; margin: 0; }
+.howto-tips li { margin: 0 0 10px; line-height: 1.5; }
+.howto-tips .tip-tag {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
+  padding: 1px 7px; border-radius: 999px; margin-left: 4px; vertical-align: 1px;
+}
+.tip-tag.both { background: #dcfce7; color: #166534; }
+.tip-tag.new  { background: #dbeafe; color: #1e40af; }
+.tip-tag.old  { background: #fef3c7; color: #92400e; }
+.tip-tag.now  { background: #fee2e2; color: #991b1b; }

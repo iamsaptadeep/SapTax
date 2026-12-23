@@ -101,8 +101,10 @@
     body.style.setProperty('--vv-h', h + 'px');
     body.style.setProperty('--vv-top', top + 'px');
     if (!isTextField(document.activeElement)) baseHeight = Math.max(baseHeight, window.innerHeight, h);
-    var keyboardUp = isTextField(document.activeElement) &&
-                     (baseHeight - h > 120 || window.matchMedia('(pointer: coarse)').matches);
+    // Keyboard counts as open only when the visible area really shrank. Phones can
+    // close the keyboard (back / hide key) while the field keeps focus, and the
+    // Calculate bar must come back then.
+    var keyboardUp = isTextField(document.activeElement) && baseHeight - h > 150;
     body.classList.toggle('kb-open', keyboardUp && window.innerWidth <= 768);
   }
 
